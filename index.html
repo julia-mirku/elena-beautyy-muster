@@ -30,7 +30,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:url(img/tex_paper.webp) 0 0/640px 640px repeat,var(--porcelain);background-blend-mode:multiply,normal;color:var(--ink);font:400 17px/1.65 var(--f-body)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-p,li,td,dd,figcaption,blockquote{text-wrap:pretty}
+p,li,td,dd,figcaption,blockquote{text-wrap:balance}
+.lede .big,.rv blockquote,.tl p,.tl h3,.pfig figcaption strong,.arch figcaption strong{text-wrap:balance}
 h1 span[lang="de"]{font-size:.84em}
 .hero-txt{container-type:inline-size}.hero h1 span[lang="de"]{font-size:min(.84em,11cqi)}
 .rule h3 span[lang="de"]{font-size:.86em}
@@ -512,6 +513,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .allrv{margin-left:0;flex-basis:100%;margin-top:8px}
   .rule{display:block;padding:26px 22px}
   .elena .ph{min-height:0;aspect-ratio:1/1}
+  .elena{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:0 18px}
   .hcard{padding:24px 22px}
   .ba-view{margin:0 calc(-1 * var(--gut) + 6px);padding:6px;border-radius:20px}
   .ba-clip{border-radius:14px}
@@ -769,7 +771,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
             <div class="rv car-item"><blockquote><span lang="en">“Elena creates beautiful, very natural brows.<br>After some disappointing experiences with other beauticians, I have finally found the perfect place.”</span><span lang="de">«Elena macht wunderschöne und sehr natürliche Augenbrauen.<br>Nach einigen enttäuschenden Erfahrungen bei anderen Kosmetikerinnen habe ich endlich die perfekte Adresse gefunden.»</span></blockquote><p class="who">Edona<small lang="en">translated from German</small></p></div>
             <div class="rv car-item"><blockquote><span lang="en">“You can tell straight away that she does her work with a lot of heart.<br>It isn’t just a job, it’s real passion.”</span><span lang="de">«Man merkt sofort, dass sie ihre Arbeit mit ganz viel Herz macht.<br>Es ist nicht einfach nur ein Beruf, sondern echte Leidenschaft.»</span></blockquote><p class="who">Shokha K.<small lang="en">translated from German</small></p></div>
             <div class="rv car-item"><blockquote><span lang="en">“Elena works very professionally, is warm and makes sure you feel at ease.<br>My brow lifting with shaping and tinting turned out perfect.”</span><span lang="de">«Elena arbeitet sehr professionell, ist herzlich und sorgt dafür, dass man sich wohlfühlt.<br>Mein Brow Lifting mit Formen und Färben ist perfekt geworden.»</span></blockquote><p class="who">Armina<span class="svc"><span lang="en">Brow lifting, shape &amp; tint</span><span lang="de">Browlifting, Formen &amp; Färben</span></span><small lang="en">translated from German</small></p></div>
-            <div class="rv car-item"><blockquote><span lang="en">“Excellent work!<br>She is very thorough, precise, and professional.<br>Her attention to detail was impressive.”</span><span lang="de">«Hervorragende Arbeit!<br>Sie ist sehr gründlich, präzise und professionell.<br>Ihre Liebe zum Detail hat mich beeindruckt.»</span></blockquote><p class="who">Fjolla S.<small lang="de">aus dem Englischen übersetzt</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“Excellent work!<br>She is very thorough, precise,&nbsp;and professional.<br>Her attention to detail was impressive.”</span><span lang="de">«Hervorragende Arbeit!<br>Sie ist sehr gründlich, präzise und professionell.<br>Ihre Liebe zum Detail hat mich beeindruckt.»</span></blockquote><p class="who">Fjolla S.<small lang="de">aus dem Englischen übersetzt</small></p></div>
             <div class="rv car-item"><blockquote><span lang="en">“Her work is excellent and very clean.<br>I am so happy with my brows.<br>Simply perfect.”</span><span lang="de">«Sie arbeitet sehr gut und sauber.<br>Ich bin sehr zufrieden mit meinen Augenbrauen.<br>Einfach perfekt.»</span></blockquote><p class="who">Margarita P.<small lang="en">translated from German</small></p></div>
           </div>
         </div>
@@ -914,14 +916,23 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 </script>
 <script>
 (function(){
-  document.querySelectorAll('p,li,figcaption,blockquote,q,.rv p').forEach(function(el){
+  var orig=new Map(),targets=[];
+  document.querySelectorAll('p,li,figcaption strong,figcaption > span[lang],figcaption,blockquote,q,.rv p').forEach(function(el){
     if(el.querySelector('p,li'))return;
-    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=[];
-    while(n=w.nextNode()){if(n.data.trim())last.push(n)}
-    // per language span: fix last text node inside each lang span and in plain elements
-    var groups={};last.forEach(function(t){var l=t.parentElement.closest('[lang]');var k=l&&el.contains(l)?l.getAttribute('lang'):'_';groups[k]=t});
-    Object.keys(groups).forEach(function(k){var t=groups[k];var d=t.data.replace(/\s+$/,'');var i=d.lastIndexOf(' ');if(i>0&&d.length-i<=18)t.data=d.slice(0,i)+'\u00a0'+d.slice(i+1)+t.data.slice(d.length)});
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,ends=[],groups={};
+    while(n=w.nextNode()){if(!n.data.trim())continue;var nx=n.nextSibling;if(nx&&nx.nodeName==='BR')ends.push(n);var l=n.parentElement.closest('[lang]');groups[l&&el.contains(l)?l.getAttribute('lang'):'_']=n}
+    Object.keys(groups).forEach(function(k){if(ends.indexOf(groups[k])<0)ends.push(groups[k])});
+    ends.forEach(function(t){if(!orig.has(t)){orig.set(t,t.data);targets.push(t)}});
   });
+  function box(t){var e=t.parentElement;while(e&&getComputedStyle(e).display.indexOf('inline')===0)e=e.parentElement;return e}
+  function over(e){return e.scrollWidth>e.clientWidth+1}
+  function make(d,n){var m=d.match(/\s+$/),tail=m?m[0]:'',b=d.slice(0,d.length-tail.length),w=b.split(/ +/);if(w.length<n+1||/\u00a0/.test(w[w.length-1]))return null;var k=w.length-n;return w.slice(0,k).join(' ')+' '+w.slice(k).join('\u00a0')+tail}
+  function run(){targets.forEach(function(t){var d=orig.get(t);t.data=d;var e=box(t);if(!e||!e.offsetParent||!t.parentElement.getClientRects().length)return;
+    for(var n=3;n>=2;n--){var g=make(d,n);if(!g)continue;t.data=g;if(!over(e))return;t.data=d}})}
+  run();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(run,150)});
+  new MutationObserver(function(){requestAnimationFrame(run)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(document.fonts)document.fonts.ready.then(run);
 })();
 </script>
 <script>(function(){var t=new URLSearchParams(location.search).get('tex');if(t==='3')document.documentElement.setAttribute('data-tex',t)})();</script>
