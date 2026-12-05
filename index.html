@@ -175,7 +175,7 @@ main > section.hero::after{display:none}
 .tc:hover .meta span{border-color:var(--ink)}
 
 /* prices */
-.pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:start}
+.pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);margin-right:calc(-1 * min(40px, max(0px, (100vw - 1200px) / 2) + var(--gut) - 12px));gap:clamp(20px,2.4vw,36px);align-items:start}
 .pfig{width:calc(var(--pfh,520px) * .554);justify-self:stretch;align-self:start;height:var(--pfh,auto)}
 .pfig .frame img{object-position:69.4% 40%}
 .pfig .frame{height:100%;aspect-ratio:auto}
@@ -437,7 +437,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .fmeta{gap:4px 20px}
 }
 @media (max-width:1020px){
-  .pgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .pgrid{grid-template-columns:minmax(0,1fr);gap:40px;margin-right:0}
   .pfig{height:auto;width:min(78%,320px);justify-self:center}
   .pfig .frame{aspect-ratio:3/4}
   .pfig figcaption,.arch.pfig figcaption{left:12px;right:12px;bottom:12px}
