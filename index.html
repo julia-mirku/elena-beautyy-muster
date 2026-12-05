@@ -13,9 +13,9 @@
 /* Hallmark · custom direction (no node: sloplint not run, Floor checked by hand) · signature: Elena's own favourite brows in an arch, the header of the page · job: book */
 /* critique: porcelain and pearl, ink type, one champagne hairline; the photographs carry the colour */
 :root{
-  --porcelain:#fbf7f5; --pearl:#f4ede7; --nude:#eadcd3; --line:#e8d6d2; --white:#fffdfb;
+  --porcelain:#fcf6f6; --pearl:#f6eceb; --nude:#eedcda; --line:#ecd8d7; --white:#fffbfb;
   --ink:#2b2124; --ink-2:#4a4245; --muted:#7a6f73; --champ:#9e625f; --champ-l:#e3c9c3;
-  --blush:#f3e7e4; --btn:#4a3034; --btn-h:#5c3d42;
+  --blush:#f5e3e3; --btn:#4a3034; --btn-h:#5c3d42;
   --water:#e7dfe2; --park:#efe6e1; --bld:#f1e6e2;
   --on-ink:#f7f1ec; --on-ink-m:#b9adb0;
   --f-display:"Bodoni Moda", "Didot", Georgia, serif; --f-body:"Jost", system-ui, -apple-system, sans-serif;
@@ -169,7 +169,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .pside h2{margin-bottom:18px}
 .pside p{color:var(--ink-2);max-width:40ch}
 .pside figure{margin:26px 0 0}
-.pside figure img{border-radius:var(--r-l);width:100%;height:min(calc(100vh - 330px),560px);min-height:300px;object-fit:cover;object-position:80% 50%;background:var(--nude)}
+.pside figure img{border-radius:var(--r-l);width:100%;height:min(calc(100vh - 330px),560px);min-height:300px;object-fit:cover;object-position:40% 55%;background:var(--nude)}
 .pimg{margin:0 0 22px}
 .pimg img{width:100%;aspect-ratio:3/1;object-fit:cover;object-position:50% 55%;border-radius:var(--r-l);background:var(--nude)}
 .row .n small.sub{display:block;font-size:14px;color:var(--muted)}
@@ -204,6 +204,14 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .rule > div .lnk{margin-top:auto!important;padding-top:16px}
 .rule:hover{border-color:var(--champ-l);transform:translateY(-3px)}
 .rule h3{margin-bottom:12px}
+.rule{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--white),var(--porcelain) 85%);box-shadow:0 22px 50px -40px rgba(74,48,52,.4)}
+.rule::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--champ-l),var(--champ),var(--champ-l))}
+.rnum{position:absolute;top:14px;right:22px;font-family:var(--f-display);font-size:78px;line-height:1;color:var(--champ);opacity:.13;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.ric{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--blush);color:var(--btn);margin-bottom:20px;transition:background-color .3s,color .3s,transform .4s var(--ease)}
+.ric svg{width:27px;height:27px}
+.rule:hover .ric,.rule:active .ric{background:var(--btn);color:var(--on-ink);transform:rotate(-6deg) scale(1.05)}
+.rule:hover .rnum,.rule:active .rnum{opacity:.24;transform:translateY(-3px)}
+.rule:hover{box-shadow:0 30px 60px -36px rgba(74,48,52,.45)}
 .rule p{color:var(--ink-2);font-size:16px}
 .rule p strong{color:var(--ink);font-weight:500}
 .rule a.lnk{display:inline-block;position:relative;margin-top:16px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champ);padding-bottom:2px;transition:color .2s}
@@ -266,8 +274,11 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:stretch}
 .vleft{display:flex;flex-direction:column}
 .vleft .acts{margin-top:auto}
+.vleft .hcard{margin-bottom:26px}
+.vis .map{margin-top:0;height:auto;min-height:340px}
+@media (min-width:761px){.vis .map-svg{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;aspect-ratio:1200/560;transform:translateX(-63%)}}
 .vis h2{margin-bottom:22px}
-.addr{font-size:20px;margin-bottom:30px}
+.addr{font-size:20px;margin-bottom:24px}
 .addr a{text-decoration:none;border-bottom:1px solid var(--champ-l);transition:border-color .2s}
 .addr a:hover{border-color:var(--ink)}
 .vis .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -293,6 +304,42 @@ footer a:hover{border-color:var(--ink)}
 .fig svg{width:22px;height:22px;color:var(--champ)}
 
 .sticky-book{display:none}
+/* prices as a little book */
+.book{position:relative}
+.book-stage{display:none}
+.book-ctl{display:none}
+.js .book-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;perspective:2200px;background:var(--white);border-radius:10px 22px 22px 10px;box-shadow:0 40px 80px -46px rgba(74,48,52,.55),0 2px 0 var(--line);min-height:var(--bookh,520px);touch-action:pan-y}
+.js .book-stage::before,.js .book-stage::after{content:"";position:absolute;left:10px;right:10px;border-radius:0 0 18px 18px;z-index:-1}
+.js .book-stage::before{bottom:-6px;height:20px;background:var(--pearl);box-shadow:0 1px 0 var(--line)}
+.js .book-stage::after{bottom:-11px;left:22px;right:22px;height:20px;background:var(--blush)}
+.js .book-src{display:none}
+.js .book-ctl{display:flex;justify-content:center;margin-top:28px}
+.pg{position:relative;padding:34px 34px 46px;min-width:0}
+.pg-l{background:linear-gradient(270deg,rgba(74,48,52,.09),transparent 46px),var(--white);border-radius:10px 0 0 10px}
+.pg-r{background:linear-gradient(90deg,rgba(74,48,52,.11),transparent 46px),var(--white);border-radius:0 22px 22px 0}
+.pg::after{content:attr(data-n);position:absolute;bottom:16px;font-family:var(--f-display);font-size:15px;color:var(--muted)}
+.pg-l::after{left:34px}.pg-r::after{right:34px}
+.leaf{position:absolute;top:0;bottom:0;width:50%;left:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1);z-index:5;pointer-events:none}
+.leaf.from-l{left:0;transform-origin:right center}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:34px 34px 46px;background:var(--white)}
+.leaf .face.back{transform:rotateY(180deg)}
+.leaf .face.fr{background:linear-gradient(90deg,rgba(74,48,52,.11),transparent 46px),var(--white);border-radius:0 22px 22px 0;box-shadow:-10px 0 40px -20px rgba(74,48,52,.35)}
+.leaf .face.bk{background:linear-gradient(270deg,rgba(74,48,52,.09),transparent 46px),var(--white);border-radius:10px 0 0 10px}
+.leaf.turn{transform:rotateY(-180deg)}
+.leaf.from-l.turn{transform:rotateY(180deg)}
+.leaf .face.cover{background:radial-gradient(70% 60% at 30% 20%,#6a4549,transparent),var(--btn);color:var(--on-ink);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;border-radius:0 22px 22px 0}
+.cover .ck{font-family:var(--f-display);font-size:clamp(30px,3vw,42px);line-height:1.1;color:var(--on-ink)}
+.cover .cs{font-size:15px;color:var(--champ-l)}
+.cover .cl{width:56px;height:1px;background:var(--champ-l)}
+.bend{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;min-height:100%}
+.bend-k{font-family:var(--f-display);font-size:32px;color:var(--ink)}
+.bend-t{color:var(--ink-2);font-size:16px;max-width:30ch}
+.bend .cta{margin:6px 0 0}
+.book .row{padding:14px 2px}
+/* silk light: soft rose and white glows over each block, same palette, no lines */
+main > section{position:relative;isolation:isolate}
+main > section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42% 38% at 88% 22%,rgba(236,196,198,.42),transparent 72%),radial-gradient(38% 34% at 8% 78%,rgba(255,255,255,.85),transparent 70%),radial-gradient(30% 30% at 30% 18%,rgba(244,214,214,.28),transparent 70%)}
+main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12% 24%,rgba(236,196,198,.38),transparent 72%),radial-gradient(40% 36% at 92% 80%,rgba(255,255,255,.85),transparent 70%),radial-gradient(28% 28% at 70% 12%,rgba(244,214,214,.26),transparent 70%)}
 /* soft response on hover (and on tap via :active) */
 .tl li{transition:transform .3s var(--ease),border-color .3s}
 .tl li .k{transition:color .3s}
@@ -347,6 +394,9 @@ footer a:hover{border-color:var(--ink)}
   .nav.open a{padding:13px 12px;font-size:17px}
   .rgrid{grid-template-columns:minmax(0,1fr)}
   .rule{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 32px}
+  .rule .ric{grid-column:1;margin-bottom:12px}
+  .rule > h3{grid-column:1}
+  .rule > div{grid-column:2;grid-row:1 / span 2}
   .nav.open .nav-book{display:flex;justify-content:center;margin-top:10px;padding:17px 28px;align-self:stretch}
   .vgrid{grid-template-columns:minmax(0,1fr)}
   .elena{order:2;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 28px;align-items:center}
@@ -380,6 +430,14 @@ footer a:hover{border-color:var(--ink)}
   .arch figcaption .s{font-size:13px;margin-top:2px}
   .pside{position:static}
   .pside figure{display:none}
+  .js .book-stage{grid-template-columns:minmax(0,1fr);border-radius:10px 20px 20px 10px}
+  .js .pg-r{display:none}
+  .pg{padding:26px 22px 44px}
+  .pg-l{border-radius:10px 20px 20px 10px;background:linear-gradient(270deg,rgba(74,48,52,.06),transparent 30px),var(--white)}
+  .pg-l::after{left:auto;right:22px}
+  .leaf{left:0;width:100%}
+  .leaf .face{padding:26px 22px 44px}
+  .vis .map{min-height:0;height:240px}
   .tgrid{gap:14px}
   .tc .bd{padding:16px 16px 18px}
   .tc p{font-size:15px}
@@ -389,7 +447,6 @@ footer a:hover{border-color:var(--ink)}
   .ig{width:44px;height:44px}
   .vis .acts{grid-template-columns:minmax(0,1fr)}
   .ph-nano img{object-position:32% 50%}.ph-6d img{object-position:28% 50%}.ph-combo img{object-position:50% 50%}.ph-powder img{object-position:50% 50%}
-  .pimg img{aspect-ratio:16/9}
   .allrv{margin-left:0;flex-basis:100%;margin-top:8px}
   .rule{display:block;padding:26px 22px}
   .tl li{grid-template-columns:64px minmax(0,1fr);gap:0 16px}
@@ -478,15 +535,15 @@ footer a:hover{border-color:var(--ink)}
           <button class="knob" type="button" role="slider" aria-label="Before and after" data-de-aria="Vorher und nachher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
         </div>
         <div class="cmp car-item" data-cmp>
-          <img src="img/ba3_after.jpg" alt="After: soft, defined brows" data-de-alt="Nachher: weiche, definierte Brauen" width="1072" height="416" loading="lazy">
-          <div class="before"><img src="img/ba3_before.jpg" alt="Before: very light, sparse brows" data-de-alt="Vorher: sehr helle, lichte Brauen" width="1072" height="416" loading="lazy"></div>
+          <img src="img/ba4_after.jpg" alt="After: dense brows with fine hair strokes" data-de-alt="Nachher: dichte Brauen mit feinen Härchen" width="972" height="447" loading="lazy">
+          <div class="before"><img src="img/ba4_before.jpg" alt="Before: sparse, uneven brows" data-de-alt="Vorher: lichte, ungleichmässige Brauen" width="972" height="447" loading="lazy"></div>
           <div class="bar"></div>
           <span class="tag l"><span lang="en">Before</span><span lang="de">Vorher</span></span><span class="tag r"><span lang="en">After</span><span lang="de">Nachher</span></span><span class="hint"><span lang="en">Drag to compare</span><span lang="de">Zum Vergleichen ziehen</span></span>
           <button class="knob" type="button" role="slider" aria-label="Before and after" data-de-aria="Vorher und nachher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
         </div>
         <div class="cmp car-item" data-cmp>
-          <img src="img/ba4_after.jpg" alt="After: dense brows with fine hair strokes" data-de-alt="Nachher: dichte Brauen mit feinen Härchen" width="972" height="447" loading="lazy">
-          <div class="before"><img src="img/ba4_before.jpg" alt="Before: sparse, uneven brows" data-de-alt="Vorher: lichte, ungleichmässige Brauen" width="972" height="447" loading="lazy"></div>
+          <img src="img/ba3_after.jpg" alt="After: soft, defined brows" data-de-alt="Nachher: weiche, definierte Brauen" width="1072" height="416" loading="lazy">
+          <div class="before"><img src="img/ba3_before.jpg" alt="Before: very light, sparse brows" data-de-alt="Vorher: sehr helle, lichte Brauen" width="1072" height="416" loading="lazy"></div>
           <div class="bar"></div>
           <span class="tag l"><span lang="en">Before</span><span lang="de">Vorher</span></span><span class="tag r"><span lang="en">After</span><span lang="de">Nachher</span></span><span class="hint"><span lang="en">Drag to compare</span><span lang="de">Zum Vergleichen ziehen</span></span>
           <button class="knob" type="button" role="slider" aria-label="Before and after" data-de-aria="Vorher und nachher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
@@ -534,24 +591,27 @@ footer a:hover{border-color:var(--ink)}
     <div class="pside">
       <h2><span lang="en">Prices</span><span lang="de">Preise</span></h2>
       <p><span lang="en">Tap any treatment to book it.<br>The touch-up is a separate appointment, 4 to 6 weeks later.</span><span lang="de">Mit einem Klick auf eine Zeile gelangen Sie direkt zur Buchung.<br>Die Nachbehandlung ist ein eigener Termin, 4 bis 6 Wochen später.</span></p>
-      <figure><img src="img/hero_brows.jpg" alt="Permanent brows by Elena with fine hair strokes" data-de-alt="Permanent Brows von Elena mit feinen Härchen" width="1206" height="668" loading="lazy"><figcaption><span lang="en">Permanent brows</span><span lang="de">Permanent Brows</span></figcaption></figure>
+      <figure><img src="img/t_lift.jpg" alt="Brow lifting by Elena" data-de-alt="Browlifting von Elena" width="640" height="800" loading="lazy"><figcaption><span lang="en">Brow lifting</span><span lang="de">Browlifting</span></figcaption></figure>
     </div>
-    <div class="plist">
-      <div class="pgroup">
+    <div class="book" data-book>
+      <div class="book-stage" aria-live="polite">
+        <div class="pg pg-l"></div><div class="pg pg-r"></div>
+      </div>
+      <div class="book-src">
+      <div class="pgroup bpage">
         <h3><span lang="en">Permanent brows</span><span lang="de">Permanent Brows</span><small><span lang="en">for brows with no previous PMU</span><span lang="de">für Brauen ohne bestehendes Permanent Make&#8209;up</span></small></h3>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Nano brows</span><span lang="de">Nano Brows</span></span><span class="pr"><small>CHF</small>599</span><span class="d"><span lang="en">3 hours</span><span lang="de">3 Std.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n">6D Microblading</span><span class="pr"><small>CHF</small>399</span><span class="d"><span lang="en">2 hours</span><span lang="de">2 Std.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Combo brows</span><span lang="de">Combo Brows</span></span><span class="pr"><small>CHF</small>400</span><span class="d"><span lang="en">2 hours</span><span lang="de">2 Std.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Ombré powder brows</span><span lang="de">Powder Brows Ombré</span></span><span class="pr"><small>CHF</small>350</span><span class="d"><span lang="en">2 hours</span><span lang="de">2 Std.</span></span></a>
       </div>
-      <div class="pgroup">
+      <div class="pgroup bpage">
         <h3><span lang="en">Touch-ups</span><span lang="de">Nachbehandlung</span><small><span lang="en">1 h 10 min</span><span lang="de">1 Std. 10 Min.</span></small></h3>
-        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">After 4 to 6 weeks</span><span lang="de">Nach 4 bis 6 Wochen</span></span><span class="pr"><small>CHF</small>60</span><span class="d"><span lang="en">Fills in lighter spots</span><span lang="de">Gleicht hellere Stellen aus</span></span></a>
+        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">After 4 to 6 weeks</span><span lang="de">Nach 4 bis 6 Wochen</span></span><span class="pr"><small>CHF</small>60</span><span class="d"><span lang="en">Fills in lighter&nbsp;spots</span><span lang="de">Gleicht hellere Stellen&nbsp;aus</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">After 6 months</span><span lang="de">Nach 6 Monaten</span></span><span class="pr"><small>CHF</small>120</span><span class="d"><span lang="en">Refresh</span><span lang="de">Auffrischen</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">After one year</span><span lang="de">Nach einem Jahr</span></span><span class="pr"><small>CHF</small>180</span><span class="d"><span lang="en">Refresh</span><span lang="de">Auffrischen</span></span></a>
       </div>
-      <div class="pgroup">
-        <figure class="pimg"><img src="img/lift_banner.jpg" alt="Brow lifting by Elena" data-de-alt="Browlifting von Elena" width="435" height="290" loading="lazy"></figure>
+      <div class="pgroup bpage">
         <h3><span lang="en">Lifting &amp; shaping</span><span lang="de">Lifting &amp; Formen</span><small><span lang="en">no needles</span><span lang="de">ohne Nadel</span></small></h3>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Brow + lash lifting</span><span lang="de">Browlifting + Wimpernlifting</span><small class="sub"><span lang="en">lash &amp; brow lamination</span><span lang="de">Wimpern- und Augenbrauenlaminierung</span></small></span><span class="pr"><small>CHF</small>170</span><span class="d"><span lang="en">1 h 30 min</span><span lang="de">1 Std. 30 Min.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Brow lifting, shape &amp; tint</span><span lang="de">Browlifting, Formen &amp; Färben</span></span><span class="pr"><small>CHF</small>100</span><span class="d"><span lang="en">1 hour</span><span lang="de">1 Std.</span></span></a>
@@ -560,7 +620,17 @@ footer a:hover{border-color:var(--ink)}
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Shape &amp; tint</span><span lang="de">Formen &amp; Färben</span></span><span class="pr"><small>CHF</small>50</span><span class="d"><span lang="en">30 min</span><span lang="de">30 Min.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Shape only</span><span lang="de">Nur Formen</span></span><span class="pr"><small>CHF</small>35</span><span class="d"><span lang="en">20 min</span><span lang="de">20 Min.</span></span></a>
       </div>
-      <div class="cta"><a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a></div>
+            <div class="bpage bend">
+        <p class="bend-k">Elena Beautyy</p>
+        <div class="cta"><a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a></div>
+      </div>
+      </div>
+      <div class="car-ctl book-ctl">
+        <button class="round" type="button" data-bprev aria-label="Previous page" data-de-aria="Vorherige Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="car-count" data-bcount></span>
+        <button class="round" type="button" data-bnext aria-label="Next page" data-de-aria="Nächste Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -575,7 +645,7 @@ footer a:hover{border-color:var(--ink)}
       <li><span class="k">01</span><p class="when"><span lang="en">The appointment</span><span lang="de">Der Termin</span></p><p><span lang="en"><strong>2 to 3 hours</strong>, including drawing the shape on your face.</span><span lang="de"><strong>2 bis 3 Stunden</strong>, inklusive Vorzeichnen der Form.</span></p></li>
       <li><span class="k">02</span><p class="when"><span lang="en">First days</span><span lang="de">Erste Tage</span></p><p><span lang="en">The colour looks <strong>stronger</strong> than the final result.</span><span lang="de">Die Farbe wirkt <strong>kräftiger</strong> als das Endresultat.</span></p></li>
       <li><span class="k">03</span><p class="when"><span lang="en">After 2 weeks</span><span lang="de">Nach 2 Wochen</span></p><p><span lang="en">Healed and <strong>30 to 40% lighter</strong>, depending on your skin.</span><span lang="de">Verheilt und <strong>30 bis 40&nbsp;% heller</strong>, je nach Hauttyp.</span></p></li>
-      <li><span class="k">04</span><p class="when"><span lang="en">Weeks 4 to 6</span><span lang="de">Woche 4 bis 6</span></p><p><span lang="en">The <strong>touch&#8209;up</strong> fills in any lighter spots.</span><span lang="de">Die <strong>Nachbehandlung</strong> gleicht hellere Stellen aus.</span></p></li>
+      <li><span class="k">04</span><p class="when"><span lang="en">Weeks 4 to 6</span><span lang="de">Woche 4 bis 6</span></p><p><span lang="en">The <strong>touch&#8209;up</strong> fills in any lighter spots.</span><span lang="de">Die <strong>Nachbehandlung</strong> gleicht hellere Stellen&nbsp;aus.</span></p></li>
       <li><span class="k">05</span><p class="when"><span lang="en">Every 6 to 12 months</span><span lang="de">Alle 6 bis 12 Monate</span></p><p><span lang="en">A short <strong>refresh</strong> keeps the shape crisp.</span><span lang="de">Eine kurze <strong>Auffrischung</strong> erhält die klare Form.</span></p></li>
     </ol>
     <div class="cta"><a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a></div>
@@ -589,6 +659,7 @@ footer a:hover{border-color:var(--ink)}
     </div>
     <div class="rgrid">
       <div class="rule">
+        <span class="rnum" aria-hidden="true">01</span><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span>
         <h3><span lang="en">Previous PMU?<br>Send a photo first.</span><span lang="de">Altes PMU?<br>Zuerst ein Foto.</span></h3>
         <div>
           <p><span lang="en">If your brows already have permanent make&#8209;up (PMU), send me a photo before you book and I’ll tell you what is possible.<br><strong>If you come without sending one, I can’t treat you and a CHF&nbsp;100 fee applies.</strong></span><span lang="de">Haben Sie bereits Permanent Make&#8209;up an den Brauen?<br>Dann schicken Sie mir vor der Buchung ein Foto davon, und ich sage Ihnen, was möglich ist.<br><strong>Ohne Foto ist keine Behandlung möglich, und es wird eine Gebühr von CHF&nbsp;100 fällig.</strong></span></p>
@@ -596,6 +667,7 @@ footer a:hover{border-color:var(--ink)}
         </div>
       </div>
       <div class="rule">
+        <span class="rnum" aria-hidden="true">02</span><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l2 2 3.5-3.5"/></svg></span>
         <h3><span lang="en">Plans changed?</span><span lang="de">Etwas dazwischen&shy;gekommen?</span></h3>
         <div>
           <p><span lang="en">Cancel or reschedule your appointment <strong>at least 24&nbsp;hours in advance</strong>, directly on the booking page.</span><span lang="de">Sie können Ihren Termin <strong>bis spätestens 24&nbsp;Stunden vorher</strong> direkt auf der Buchungsseite absagen oder verschieben.</span></p>
@@ -603,6 +675,7 @@ footer a:hover{border-color:var(--ink)}
         </div>
       </div>
       <div class="rule">
+        <span class="rnum" aria-hidden="true">03</span><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></span>
         <h3><span lang="en">Terms.</span><span lang="de">Klare Bedingungen.</span></h3>
         <div>
           <p><span lang="en">Treatments cannot be refunded once they are done, and the <strong>touch&#8209;up is booked separately</strong>.<br>By booking, you accept these terms.</span><span lang="de">Nach der Behandlung ist keine Rückerstattung möglich.<br>Die <strong>Nachbehandlung wird separat&nbsp;gebucht</strong>.<br>Mit der Buchung akzeptieren Sie diese Bedingungen.</span></p>
@@ -649,12 +722,7 @@ footer a:hover{border-color:var(--ink)}
     <div class="vleft">
       <h2><span lang="en">See you in my studio.</span><span lang="de">Bis bald in meinem Studio.</span></h2>
       <p class="addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a></p>
-      <div class="acts">
-        <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
-        <a class="btn btn-line" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="de">Auf Instagram schreiben</span></a>
-      </div>
-    </div>
-    <div class="hcard">
+      <div class="hcard">
       <h3><span lang="en">Opening hours</span><span lang="de">Öffnungszeiten</span></h3>
       <table class="hours" id="hours">
         <tr data-d="1 3 5 6"><td><span lang="en">Mon, Wed, Fri, Sat</span><span lang="de">Mo, Mi, Fr, Sa</span></td><td><span lang="en">9am–5pm</span><span lang="de">9–17 Uhr</span></td></tr>
@@ -663,8 +731,11 @@ footer a:hover{border-color:var(--ink)}
       </table>
       <a class="mapl" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener"><span lang="en">Open in Google Maps</span><span lang="de">In Google Maps öffnen</span></a>
     </div>
-  </div>
-  <div class="wrap">
+      <div class="acts">
+        <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
+        <a class="btn btn-line" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="de">Auf Instagram schreiben</span></a>
+      </div>
+    </div>
     <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Mühlegasse 19, 8001 Zürich, Google Maps">
 <svg class="map-svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs></defs>
@@ -736,6 +807,40 @@ footer a:hover{border-color:var(--ink)}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});var on=seen.size===0&&scrollY>200;sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.tabIndex=on?0:-1});
     tg.forEach(function(t){io.observe(t)});addEventListener('scroll',function(){var on=seen.size===0&&scrollY>200;if(on!==sb.classList.contains('show')){sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.tabIndex=on?0:-1}},{passive:true})}
   document.addEventListener('touchstart',function(){},{passive:true});
+  /* price book: one spread (two pages) on wide screens, one page on phones; turn by buttons or swipe */
+  (function(){var book=document.querySelector('[data-book]');if(!book)return;
+    var stage=book.querySelector('.book-stage'),L=book.querySelector('.pg-l'),Rp=book.querySelector('.pg-r'),pages=[].slice.call(book.querySelectorAll('.bpage')),
+      bp=book.querySelector('[data-bprev]'),bn=book.querySelector('[data-bnext]'),cnt=book.querySelector('[data-bcount]'),i=0,busy=false,
+      rm=matchMedia('(prefers-reduced-motion: reduce)'),mq=matchMedia('(max-width:760px)');
+    function per(){return mq.matches?1:2}
+    function put(el,k){while(el.firstChild)el.removeChild(el.firstChild);if(pages[k]){el.appendChild(pages[k]);el.setAttribute('data-n',k+1)}else el.removeAttribute('data-n')}
+    function clone(k){var d=document.createElement('div');if(pages[k]){var c=pages[k].cloneNode(true);c.querySelectorAll('a,button').forEach(function(a){a.setAttribute('tabindex','-1')});d.appendChild(c)}return d}
+    function size(){var h=0;stage.style.setProperty('--bookh','0px');pages.forEach(function(p,k){put(L,k);h=Math.max(h,L.offsetHeight)});stage.style.setProperty('--bookh',Math.ceil(h)+'px')}
+    function render(){var n=per();i=i-(i%n);put(L,i);if(n===2)put(Rp,i+1);var last=Math.min(i+n,pages.length);
+      cnt.textContent=(n===2&&pages[i+1]?(i+1)+'–'+(i+2):(i+1))+' / '+pages.length;bp.disabled=i===0;bn.disabled=i+n>=pages.length}
+    function turn(dir){var n=per();if(busy)return;var to=i+dir*n;if(to<0||to>=pages.length)return;busy=true;
+      var leaf=document.createElement('div');leaf.className='leaf'+(dir<0&&n===2?' from-l':'');leaf.setAttribute('aria-hidden','true');
+      var f=document.createElement('div'),b=document.createElement('div');
+      if(n===2){if(dir>0){f.className='face fr';f.appendChild(clone(i+1));b.className='face back bk';b.appendChild(clone(to));put(Rp,to+1)}
+        else{f.className='face bk';f.appendChild(clone(i));b.className='face back fr';b.appendChild(clone(to+1));put(L,to)}}
+      else{if(dir>0){f.className='face fr';f.appendChild(clone(i));b.className='face back bk';put(L,to)}
+        else{leaf.classList.add('turn');f.className='face fr';f.appendChild(clone(to));b.className='face back bk'}}
+      leaf.appendChild(f);leaf.appendChild(b);stage.appendChild(leaf);
+      function done(){if(!leaf.parentNode)return;i=to;render();leaf.remove();busy=false}
+      if(rm.matches){done();return}
+      leaf.offsetWidth;requestAnimationFrame(function(){leaf.classList.toggle('turn')});setTimeout(done,1000)}
+    bp.addEventListener('click',function(){turn(-1)});bn.addEventListener('click',function(){turn(1)});
+    var sx=0,sy=0,on=false;stage.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY});
+    stage.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){turn(dx<0?1:-1)}});
+    stage.addEventListener('click',function(e){if(Math.abs(e.clientX-sx)>50)e.preventDefault()},true);
+    size();render();
+    var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(busy)return;size();render()},150)});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){size();render()},50)})});
+    /* the cover opens once, when the book comes into view */
+    if(!rm.matches&&'IntersectionObserver' in window){var cv=document.createElement('div');cv.className='leaf';cv.setAttribute('aria-hidden','true');if(per()===1){cv.style.left='0';cv.style.width='100%'}
+      cv.innerHTML='<div class="face cover"><span class="ck">Elena Beautyy</span><span class="cl"></span><span class="cs">'+(root.getAttribute('data-lang')==='de'?'Preise':'Prices')+'</span></div><div class="face back bk"></div>';
+      stage.appendChild(cv);busy=true;var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){cv.classList.add('turn');setTimeout(function(){cv.style.transition='opacity .35s';cv.style.opacity='0';setTimeout(function(){cv.remove();busy=false},380)},950)},250)}},{threshold:.45});io2.observe(stage)}
+  })();
   setLang(q==='de'||q==='en'?q:(saved||'en'));
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById('hero').classList.add('on')})});
 })();
