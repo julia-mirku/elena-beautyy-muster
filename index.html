@@ -293,6 +293,36 @@ footer a:hover{border-color:var(--ink)}
 .fig svg{width:22px;height:22px;color:var(--champ)}
 
 .sticky-book{display:none}
+/* soft response on hover (and on tap via :active) */
+.tl li{transition:transform .3s var(--ease),border-color .3s}
+.tl li .k{transition:color .3s}
+.tl li:hover,.tl li:active{transform:translateY(-4px);border-color:var(--champ)}
+.tl li:hover .k,.tl li:active .k{color:var(--btn)}
+.hours td{transition:background-color .2s,color .2s}
+.hours td:first-child{padding-left:8px}.hours td:last-child{padding-right:8px}
+.hours tr:hover td,.hours tr:active td{background:var(--blush);color:var(--ink)}
+.hcard,.elena,.ba-view,.map{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.hcard:hover{border-color:var(--champ-l);box-shadow:0 24px 50px -34px rgba(74,48,52,.45)}
+.elena:hover,.elena:active{transform:translateY(-4px);box-shadow:0 28px 56px -36px rgba(74,48,52,.45)}
+.ba-view:hover{box-shadow:0 30px 70px rgba(74,48,52,.14)}
+.map:hover,.map:active{border-color:var(--champ-l);box-shadow:0 26px 56px -34px rgba(74,48,52,.45)}
+.m-drop{transition:fill .25s}
+.map:hover .m-drop{fill:var(--btn)}
+.map .m-card{transition:stroke .25s}
+.map:hover .m-card{stroke:var(--champ)}
+.arch figcaption{transition:transform .35s var(--ease),box-shadow .35s}
+.arch:hover figcaption{transform:translateY(-4px);box-shadow:0 30px 56px -30px rgba(74,48,52,.5)}
+.pimg{overflow:hidden;border-radius:var(--r-l)}
+.pside figure img,.pimg img{transition:transform .6s var(--ease),box-shadow .4s}
+.pimg:hover img{transform:scale(1.03)}
+.pside figure:hover img{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(74,48,52,.5)}
+.rv-score:hover strong{color:var(--champ)}
+.rv-score strong{transition:color .25s}
+.pgroup h3 small,.row .d{transition:color .2s}
+.row:hover .d{color:var(--ink-2)}
+.tc:active{transform:translateY(-3px)}
+.rule:active{transform:translateY(-3px);border-color:var(--champ-l)}
+.row:active{background:var(--white)}
 /* one quiet reveal: visible by default, only enhanced when JS runs */
 .js .hero .arch{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
 .js .hero.on .arch{opacity:1;transform:none}
@@ -618,7 +648,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap vis">
     <div class="vleft">
       <h2><span lang="en">See you in my studio.</span><span lang="de">Bis bald in meinem Studio.</span></h2>
-      <p class="addr"><a href="https://maps.google.com/?q=M%C3%BChlegasse+19,+8001+Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a></p>
+      <p class="addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a></p>
       <div class="acts">
         <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
         <a class="btn btn-line" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="de">Auf Instagram schreiben</span></a>
@@ -631,11 +661,11 @@ footer a:hover{border-color:var(--ink)}
         <tr data-d="2 4"><td><span lang="en">Tue, Thu</span><span lang="de">Di, Do</span></td><td><span lang="en">9am–7pm</span><span lang="de">9–19 Uhr</span></td></tr>
         <tr data-d="0"><td><span lang="en">Sunday</span><span lang="de">So</span></td><td><span lang="en">closed</span><span lang="de">geschlossen</span></td></tr>
       </table>
-      <a class="mapl" href="https://maps.google.com/?q=M%C3%BChlegasse+19,+8001+Z%C3%BCrich" target="_blank" rel="noopener"><span lang="en">Open in Google Maps</span><span lang="de">In Google Maps öffnen</span></a>
+      <a class="mapl" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener"><span lang="en">Open in Google Maps</span><span lang="de">In Google Maps öffnen</span></a>
     </div>
   </div>
   <div class="wrap">
-    <a class="map" href="https://maps.google.com/?q=M%C3%BChlegasse+19,+8001+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Mühlegasse 19, 8001 Zürich, Google Maps">
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Mühlegasse 19, 8001 Zürich, Google Maps">
 <svg class="map-svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs></defs>
 <rect width="1200" height="560" class="m-bg"/>
@@ -656,7 +686,7 @@ footer a:hover{border-color:var(--ink)}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top">Elena Beautyy</a>
-    <span class="fmeta"><a href="https://maps.google.com/?q=M%C3%BChlegasse+19,+8001+Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a><a href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book now</span><span lang="de">Termin buchen</span></a><a class="fig" href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener" aria-label="Instagram @elena.beautyy.zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></span>
+    <span class="fmeta"><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a><a href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book now</span><span lang="de">Termin buchen</span></a><a class="fig" href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener" aria-label="Instagram @elena.beautyy.zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></span>
     <span><span lang="en">Website draft by</span><span lang="de">Website-Entwurf von</span> <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></span>
   </div>
 </footer>
@@ -705,6 +735,7 @@ footer a:hover{border-color:var(--ink)}
   if(sb&&'IntersectionObserver' in window){var seen=new Set();var tg=document.querySelectorAll('.hero-actions,.vis .acts,footer,.cta');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});var on=seen.size===0&&scrollY>200;sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.tabIndex=on?0:-1});
     tg.forEach(function(t){io.observe(t)});addEventListener('scroll',function(){var on=seen.size===0&&scrollY>200;if(on!==sb.classList.contains('show')){sb.classList.toggle('show',on);sb.setAttribute('aria-hidden',on?'false':'true');sb.tabIndex=on?0:-1}},{passive:true})}
+  document.addEventListener('touchstart',function(){},{passive:true});
   setLang(q==='de'||q==='en'?q:(saved||'en'));
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById('hero').classList.add('on')})});
 })();
