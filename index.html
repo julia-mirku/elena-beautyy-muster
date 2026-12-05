@@ -103,7 +103,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 main > section.hero::after{display:none}
 .hero .where{text-transform:uppercase;letter-spacing:.26em;font-size:12.5px;color:var(--brass);font-weight:500}
 .hero .where::before{background:var(--brass)}
-.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,.78fr);gap:clamp(28px,3.6vw,56px);align-items:center}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,3.6vw,56px);align-items:center}
 .hero-txt{display:flex;flex-direction:column;justify-content:space-between}
 .hero .where{font-size:16px;color:var(--champ);margin-bottom:22px;display:flex;align-items:center;gap:14px}
 .hero .where::before{content:"";width:44px;height:1px;background:var(--champ)}
@@ -175,6 +175,11 @@ main > section.hero::after{display:none}
 .tc:hover .meta span{border-color:var(--ink)}
 
 /* prices */
+.pgrid{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:start}
+.pfig{width:100%;justify-self:stretch;align-self:start;height:var(--pfh,auto)}
+.pfig .frame{height:100%;aspect-ratio:auto}
+.pfig figcaption{left:14px;right:14px;bottom:14px;min-height:0;padding:14px 16px}
+.pfig figcaption strong{font-size:18px}
 .pwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
 .pside{position:sticky;top:96px;align-self:start}
 .pside h2{margin-bottom:18px}
@@ -431,6 +436,10 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .fmeta{gap:4px 20px}
 }
 @media (max-width:1020px){
+  .pgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .pfig{height:auto;width:min(78%,320px);justify-self:center}
+  .pfig .frame{aspect-ratio:3/4}
+  .pfig figcaption,.arch.pfig figcaption{left:12px;right:12px;bottom:12px}
   .nav{display:none}
   .burger{display:grid;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;place-items:center;cursor:pointer;color:var(--ink);transition:background-color .2s}
   .burger:hover{background:var(--pearl)}
@@ -477,7 +486,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .hero .arch{width:min(56%,210px)}
   .arch figcaption{left:16%;right:-64px;bottom:-22px;min-height:0;padding:10px 14px}
   .elena figcaption{font-size:19px}
-  .hero-g > div:first-child{margin-top:12px}
+  .hero-g > div:first-child{margin-top:calc(min(78vw,380px) - 16px)}
   .arch figcaption strong{font-size:15.5px}
   .arch figcaption .s{font-size:13px;margin-top:2px}
   .pside{position:static}
@@ -561,10 +570,6 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
         <a class="rating igp" href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span lang="en">26K followers on Instagram</span><span lang="de">26K Follower auf Instagram</span></a>
       </div>
     </div>
-    <figure class="arch">
-      <div class="frame"><img src="img/hero_combo.jpg" alt="Combo brows by Elena on a client with dark hair" data-de-alt="Combo Brows von Elena bei einer Kundin mit dunklem Haar" width="932" height="1246" fetchpriority="high"></div>
-      <figcaption><strong><span lang="en">“One of my favourite brows&nbsp;ever.”</span><span lang="de">«Eine meiner liebsten Brauen&nbsp;überhaupt.»</span></strong><span class="s"><span lang="en">Combo brows</span><span lang="de">Combo Brows</span></span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -645,6 +650,11 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
       <h2><span lang="en">Prices</span><span lang="de">Preise</span></h2>
       <p><span lang="en">Tap any treatment to book it.<br>The touch-up is a separate appointment, 4 to 6 weeks later.</span><span lang="de">Mit einem Klick auf eine Zeile gelangen Sie direkt zur Buchung.<br>Die Nachbehandlung ist ein eigener Termin, 4 bis 6 Wochen später.</span></p>
     </div>
+    <div class="pgrid">
+    <figure class="arch pfig">
+      <div class="frame"><img src="img/hero_combo.jpg" alt="Combo brows by Elena on a client with dark hair" data-de-alt="Combo Brows von Elena bei einer Kundin mit dunklem Haar" width="932" height="1246" loading="lazy"></div>
+      <figcaption><strong><span lang="en">“One of my favourite brows&nbsp;ever.”</span><span lang="de">«Eine meiner liebsten Brauen&nbsp;überhaupt.»</span></strong><span class="s"><span lang="en">Combo brows</span><span lang="de">Combo Brows</span></span></figcaption>
+    </figure>
     <div class="book" data-book>
       <div class="book-row">
       <button class="round side prev" type="button" data-bprev aria-label="Previous page" data-de-aria="Vorherige Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -684,6 +694,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
       <div class="car-ctl book-ctl">
         <span class="car-count" data-bcount></span>
       </div>
+    </div>
     </div>
     </div>
   </div>
@@ -913,5 +924,6 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 })();
 </script>
 <script>(function(){var t=new URLSearchParams(location.search).get('tex');if(t==='3')document.documentElement.setAttribute('data-tex',t)})();</script>
+<script>(function(){var f=document.querySelector('.pfig'),st=document.querySelector('.book-stage');if(!f||!st||!window.ResizeObserver)return;var mq=matchMedia('(max-width:1020px)');function u(){if(mq.matches){f.style.removeProperty('--pfh');return}f.style.setProperty('--pfh',st.offsetHeight+'px')}new ResizeObserver(u).observe(st);mq.addEventListener('change',u);u()})();</script>
 </body>
 </html>
