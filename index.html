@@ -13,10 +13,10 @@
 /* Hallmark · custom direction (no node: sloplint not run, Floor checked by hand) · signature: Elena's own favourite brows in an arch, the header of the page · job: book */
 /* critique: porcelain and pearl, ink type, one champagne hairline; the photographs carry the colour */
 :root{
-  --porcelain:#fbf8f5; --pearl:#f4ede7; --nude:#eadcd3; --line:#e2d5cb; --white:#fffdfb;
-  --ink:#1e1a1b; --ink-2:#4a4245; --muted:#7a6f73; --champ:#a8854f; --champ-l:#d9c3a0;
-  --blush:#f7e8e6; --peach:#f9ede3; --lilac:#efe9f4; --sage:#e9f0ea;
-  --water:#dfe9f1; --park:#e4eee3; --bld:#efe5dd;
+  --porcelain:#fbf7f5; --pearl:#f4ede7; --nude:#eadcd3; --line:#e8d6d2; --white:#fffdfb;
+  --ink:#2b2124; --ink-2:#4a4245; --muted:#7a6f73; --champ:#9e625f; --champ-l:#e3c9c3;
+  --blush:#f3e7e4; --btn:#4a3034; --btn-h:#5c3d42;
+  --water:#e7dfe2; --park:#efe6e1; --bld:#f1e6e2;
   --on-ink:#f7f1ec; --on-ink-m:#b9adb0;
   --f-display:"Bodoni Moda", "Didot", Georgia, serif; --f-body:"Jost", system-ui, -apple-system, sans-serif;
   --r-s:8px; --r-m:16px; --r-l:24px;
@@ -45,12 +45,12 @@ section{padding:clamp(48px,5.5vw,80px) 0}
 /* soft pastel flow: each block starts where the previous one ended */
 :root{--tex:none}
 html[data-tex="3"]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero{background:linear-gradient(180deg,var(--porcelain),var(--blush))}
-.ba{background:var(--tex),linear-gradient(180deg,var(--blush),var(--porcelain))}
-.healing{background:linear-gradient(180deg,var(--porcelain),var(--sage))}
-.rules{background:linear-gradient(180deg,var(--sage),var(--porcelain))}
-.voices{background:var(--tex),linear-gradient(180deg,var(--porcelain),var(--lilac))}
-.visit{background:linear-gradient(180deg,var(--lilac),var(--porcelain))}
+.hero{background:linear-gradient(180deg,var(--porcelain),var(--blush) 72%,var(--porcelain))}
+.ba{background:var(--tex),var(--porcelain)}
+.healing{background:linear-gradient(180deg,var(--porcelain),var(--blush))}
+.rules{background:linear-gradient(180deg,var(--blush),var(--porcelain))}
+.voices{background:var(--tex),var(--porcelain)}
+.visit{background:linear-gradient(180deg,var(--porcelain),var(--blush) 45%,var(--porcelain))}
 body [lang="de"]{display:none}
 html[data-lang="de"] body [lang="en"]{display:none}
 html[data-lang="de"] body [lang="de"]{display:revert}
@@ -67,8 +67,8 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--porcelain) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
 .hdr.away{transform:translateY(-100%)}
 .hdr.away .btn-main{box-shadow:none}
-.nav .nav-book{display:none;color:var(--on-ink);background:var(--ink)}
-.nav .nav-book:hover{background:#3a3134;color:var(--on-ink)}
+.nav .nav-book{display:none;color:var(--on-ink);background:var(--btn)}
+.nav .nav-book:hover{background:var(--btn-h);color:var(--on-ink)}
 .burger .i-close{display:none}
 .burger[aria-expanded="true"] .i-open{display:none}
 .burger[aria-expanded="true"] .i-close{display:block}
@@ -80,13 +80,13 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang button{font:500 13px/1 var(--f-body);border:0;background:none;color:var(--muted);padding:7px 10px;min-width:40px;min-height:38px;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s}
 .lang button:hover{color:var(--ink)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.lang button[aria-pressed="true"]{background:var(--btn);color:var(--on-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 16px/1 var(--f-body);letter-spacing:.01em;text-decoration:none;border-radius:999px;padding:17px 28px;border:1px solid transparent;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease),box-shadow .25s}
-.btn-main{background:var(--ink);color:var(--on-ink);box-shadow:0 14px 30px -18px rgba(30,26,27,.7)}
-.btn-main:hover{background:#3a3134;transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(30,26,27,.75)}
+.btn-main{background:var(--btn);color:var(--on-ink);box-shadow:0 14px 30px -18px rgba(74,48,52,.6)}
+.btn-main:hover{background:var(--btn-h);transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(74,48,52,.65)}
 .btn-main:active{transform:translateY(0) scale(.98)}
-.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-line:hover{background:var(--ink);color:var(--on-ink);transform:translateY(-2px)}
+.btn-line{border-color:var(--btn);color:var(--btn);background:transparent}
+.btn-line:hover{background:var(--btn);color:var(--on-ink);transform:translateY(-2px)}
 .btn-line:active{transform:scale(.98)}
 .btn-s{padding:12px 20px;font-size:15px}
 .burger{display:none}
@@ -110,9 +110,9 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .rating:hover{border-color:var(--champ);color:var(--ink)}
 .stars{color:var(--champ);letter-spacing:2px;font-size:14px}
 .arch{position:relative;justify-self:center;align-self:center;width:min(100%,440px);margin:0}
-.arch .frame{position:relative;border-radius:999px 999px var(--r-l) var(--r-l);overflow:hidden;aspect-ratio:3/4;background:var(--nude);box-shadow:0 40px 80px -50px rgba(30,26,27,.55)}
+.arch .frame{position:relative;border-radius:999px 999px var(--r-l) var(--r-l);overflow:hidden;aspect-ratio:3/4;background:var(--nude);box-shadow:0 40px 80px -50px rgba(74,48,52,.55)}
 .arch .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.arch figcaption{position:absolute;left:38%;right:-34px;bottom:-34px;min-height:17%;display:flex;flex-direction:column;justify-content:center;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;box-shadow:0 24px 50px -32px rgba(30,26,27,.5)}
+.arch figcaption{position:absolute;left:38%;right:-34px;bottom:-34px;min-height:17%;display:flex;flex-direction:column;justify-content:center;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;box-shadow:0 24px 50px -32px rgba(74,48,52,.5)}
 .arch figcaption strong{display:block;font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.2;color:var(--ink)}
 .arch figcaption .s{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 
@@ -125,7 +125,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .cmp img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--white);pointer-events:none}
-.cmp .knob{position:absolute;top:50%;left:var(--p);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--white);border:0;display:grid;place-items:center;cursor:ew-resize;box-shadow:0 10px 26px -10px rgba(30,26,27,.5);transition:transform .2s var(--ease);color:var(--ink)}
+.cmp .knob{position:absolute;top:50%;left:var(--p);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--white);border:0;display:grid;place-items:center;cursor:ew-resize;box-shadow:0 10px 26px -10px rgba(74,48,52,.5);transition:transform .2s var(--ease);color:var(--ink)}
 .cmp .knob:hover{transform:scale(1.08)}
 .cmp.dragging .knob{transform:scale(.94)}
 .cmp .knob svg{width:26px;height:26px}
@@ -135,7 +135,8 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .cmp.touched .hint{opacity:0}
 .ba-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:clamp(28px,4vw,64px);align-items:center}
 .ba-g{align-items:center;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr)}
-.ba-view{overflow:hidden;border-radius:var(--r-l)}
+.ba-view{padding:12px;background:var(--white);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px rgba(74,48,52,.08)}
+.ba-clip{overflow:hidden;border-radius:18px}
 .ba-car .car-track{display:flex;transition:transform .6s var(--ease)}
 .ba-car .cmp{flex:0 0 100%;min-width:0;border-radius:0}
 .ba-car .cmp img{position:absolute;inset:0}
@@ -151,7 +152,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 /* techniques */
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .tc{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-.tc:hover{transform:translateY(-6px);box-shadow:0 34px 60px -40px rgba(30,26,27,.55);border-color:var(--champ-l)}
+.tc:hover{transform:translateY(-6px);box-shadow:0 34px 60px -40px rgba(74,48,52,.55);border-color:var(--champ-l)}
 .tc .ph{aspect-ratio:4/5;overflow:hidden;background:var(--nude)}
 .tc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .tc:hover .ph img{transform:scale(1.04)}
@@ -213,10 +214,10 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .vright{display:flex;flex-direction:column}
 .vright .car{display:flex;flex-direction:column;flex:1}
 .vright .car-ctl{margin-top:auto;padding-top:28px}
-.elena{margin:0;display:flex;flex-direction:column}
+.elena{margin:0;display:flex;flex-direction:column;background:var(--blush);border-radius:28px;padding:12px}
 .elena .ph{position:relative;flex:1;min-height:380px}
-.elena .ph img{position:absolute;inset:0;border-radius:var(--r-l);object-fit:cover;width:100%;height:100%;object-position:50% 18%}
-.elena figcaption{margin-top:20px;font-family:var(--f-display);font-size:24px;line-height:1.3}
+.elena .ph img{position:absolute;inset:0;border-radius:18px;object-fit:cover;width:100%;height:100%;object-position:50% 18%}
+.elena figcaption{margin-top:16px;padding:0 10px 8px;font-family:var(--f-display);font-size:24px;line-height:1.3}
 .elena figcaption small{display:block;font-family:var(--f-body);font-size:14px;color:var(--muted);margin-top:8px}
 .rv-score{display:flex;align-items:baseline;gap:14px;margin:22px 0 30px;flex-wrap:wrap}
 .rv-score strong{font-family:var(--f-display);font-weight:400;font-size:68px;line-height:1}
@@ -233,8 +234,8 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .allrv{margin-left:auto}
 .car-ctl{display:flex;align-items:center;gap:12px}
 .car-count{font-size:15px;color:var(--muted);min-width:48px;text-align:center}
-.round{width:50px;height:50px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--ease)}
-.round:hover{background:var(--ink);color:var(--on-ink)}
+.round{width:50px;height:50px;border-radius:50%;border:1px solid var(--btn);background:none;color:var(--btn);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.round:hover{background:var(--btn);color:var(--on-ink)}
 .round:active{transform:scale(.94)}
 .round:disabled{opacity:.3;cursor:default;background:none;color:var(--ink)}
 .round svg{width:20px;height:20px}
@@ -320,7 +321,7 @@ footer a:hover{border-color:var(--ink)}
   .vgrid{grid-template-columns:minmax(0,1fr)}
   .elena{order:2;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 28px;align-items:center}
   .elena .ph{min-height:0;aspect-ratio:4/5;flex:none}
-  .elena figcaption{margin-top:0}
+  .elena figcaption{margin-top:0;padding:8px 8px 8px 0}
   .vright .car-ctl{margin-top:0}
 }
 @media (min-width:761px) and (max-width:1100px){
@@ -352,7 +353,7 @@ footer a:hover{border-color:var(--ink)}
   .tgrid{gap:14px}
   .tc .bd{padding:16px 16px 18px}
   .tc p{font-size:15px}
-  .sticky-book{display:inline-flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;padding:14px 26px;transform:translate(-50%,140%);opacity:0;transition:transform .35s var(--ease),opacity .35s;box-shadow:0 14px 30px -12px rgba(30,26,27,.55)}
+  .sticky-book{display:inline-flex;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;padding:14px 26px;transform:translate(-50%,140%);opacity:0;transition:transform .35s var(--ease),opacity .35s;box-shadow:0 14px 30px -12px rgba(74,48,52,.55)}
   .sticky-book.show{transform:translate(-50%,0);opacity:1}
   .lang button{min-width:42px;min-height:40px}
   .ig{width:44px;height:44px}
@@ -365,7 +366,8 @@ footer a:hover{border-color:var(--ink)}
   .tl .k{font-size:36px}
   .elena .ph{min-height:0;aspect-ratio:1/1}
   .hcard{padding:24px 22px}
-  .ba-view{margin:0 calc(-1 * var(--gut));border-radius:0}
+  .ba-view{margin:0 calc(-1 * var(--gut) + 6px);padding:6px;border-radius:20px}
+  .ba-clip{border-radius:14px}
   .cmp .knob{width:48px;height:48px;margin:-24px 0 0 -24px}
   .cmp .tag{bottom:8px;font-size:14px;padding:5px 12px}.cmp .tag.l{left:8px}.cmp .tag.r{right:8px}
   .cmp .hint{top:8px;font-size:14px;padding:5px 12px}
@@ -411,7 +413,7 @@ footer a:hover{border-color:var(--ink)}
     <div class="hero-txt">
       <p class="where"><span lang="en">Permanent brows in Zürich</span><span lang="de">Permanent Brows in Zürich</span></p>
       <h1><span lang="en">Brows that frame your face.</span><span lang="de">Brauen, die Ihr Gesicht&nbsp;umrahmen.</span></h1>
-      <p class="lead"><span lang="en">Nano, 6D, combo and powder brows. I draw every shape to suit your face.</span><span lang="de">Nano, 6D, Combo und Powder Brows. Ich zeichne jede Form passend zu Ihrem Gesicht.</span></p>
+      <p class="lead"><span lang="en">Nano, 6D, combo and powder brows.<br>I draw every shape to suit your face.</span><span lang="de">Nano, 6D, Combo und Powder Brows.<br>Ich zeichne jede Form passend zu Ihrem Gesicht.</span></p>
       <div class="hero-actions">
         <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
         <a class="btn btn-line" href="#prices"><span lang="en">See prices</span><span lang="de">Preise ansehen</span></a>
@@ -436,7 +438,7 @@ footer a:hover{border-color:var(--ink)}
       <p class="ba-note"><span lang="en">Fresh results every week on</span><span lang="de">Jede Woche neue Resultate auf</span>&nbsp;<a href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
     <div class="ba-car car" data-car>
-      <div class="ba-view">
+      <div class="ba-view"><div class="ba-clip">
       <div class="car-track">
         <div class="cmp car-item" data-cmp>
           <img src="img/ba1_after.jpg" alt="After: fuller brows with fine hair strokes" data-de-alt="Nachher: vollere Brauen mit feinen Härchen" width="1112" height="515" loading="lazy">
@@ -460,7 +462,7 @@ footer a:hover{border-color:var(--ink)}
           <button class="knob" type="button" role="slider" aria-label="Before and after" data-de-aria="Vorher und nachher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
         </div>
       </div>
-      </div>
+      </div></div>
       <div class="car-ctl">
         <button class="round" type="button" data-prev aria-label="Previous" data-de-aria="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <span class="car-count" data-count>1 / 3</span>
@@ -474,7 +476,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap">
     <div class="head">
       <h2><span lang="en">Four techniques, one signature.</span><span lang="de">Vier Techniken, eine Handschrift.</span></h2>
-      <p><span lang="en">Every photo is my own work. Not sure which one suits you? I’ll help you choose at your appointment.</span><span lang="de">Jedes Foto ist meine eigene Arbeit. Unsicher, was zu Ihnen passt? Ich berate Sie gerne beim Termin.</span></p>
+      <p><span lang="en">Every photo is my own work.<br>Not sure which one suits you?<br>I’ll help you choose at your appointment.</span><span lang="de">Jedes Foto ist meine eigene Arbeit.<br>Unsicher, was zu Ihnen passt?<br>Ich berate Sie gerne beim Termin.</span></p>
     </div>
     <div class="tgrid">
       <a class="tc" href="#prices">
@@ -501,7 +503,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap pwrap">
     <div class="pside">
       <h2><span lang="en">Prices</span><span lang="de">Preise</span></h2>
-      <p><span lang="en">Tap any treatment to book it. The touch-up is a separate appointment, 4 to 6 weeks later.</span><span lang="de">Mit einem Klick auf eine Zeile gelangen Sie direkt zur Buchung. Die Nachbehandlung ist ein eigener Termin, 4 bis 6 Wochen später.</span></p>
+      <p><span lang="en">Tap any treatment to book it.<br>The touch-up is a separate appointment, 4 to 6 weeks later.</span><span lang="de">Mit einem Klick auf eine Zeile gelangen Sie direkt zur Buchung.<br>Die Nachbehandlung ist ein eigener Termin, 4 bis 6 Wochen später.</span></p>
       <figure><img src="img/hero_brows.jpg" alt="Permanent brows by Elena with fine hair strokes" data-de-alt="Permanent Brows von Elena mit feinen Härchen" width="1206" height="668" loading="lazy"><figcaption><span lang="en">Permanent brows</span><span lang="de">Permanent Brows</span></figcaption></figure>
     </div>
     <div class="plist">
@@ -537,7 +539,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap">
     <div class="head">
       <h2><span lang="en">After your appointment.</span><span lang="de">Nach Ihrem Termin.</span></h2>
-      <p><span lang="en">Fresh brows look darker on day one. That’s normal. Here is how they settle:</span><span lang="de">Frisch pigmentierte Brauen wirken am ersten Tag dunkler – das ist ganz normal. So verändern sie sich in den Wochen danach.</span></p>
+      <p><span lang="en">Fresh brows look darker on day one.<br>That’s normal.<br>Here is how they settle:</span><span lang="de">Frisch pigmentierte Brauen wirken am ersten Tag dunkler – das ist ganz normal.<br>So verändern sie sich in den Wochen danach.</span></p>
     </div>
     <ol class="tl">
       <li><span class="k">01</span><p class="when"><span lang="en">The appointment</span><span lang="de">Der Termin</span></p><p><span lang="en"><strong>2 to 3 hours</strong>, including drawing the shape on your face.</span><span lang="de"><strong>2 bis 3 Stunden</strong>, inklusive Vorzeichnen der Form.</span></p></li>
@@ -559,7 +561,7 @@ footer a:hover{border-color:var(--ink)}
       <div class="rule">
         <h3><span lang="en">Previous PMU?<br>Send a photo first.</span><span lang="de">Altes PMU?<br>Zuerst ein Foto.</span></h3>
         <div>
-          <p><span lang="en">If your brows already have permanent make&#8209;up (PMU), send me a photo before you book and I’ll tell you what is possible. <strong>If you come without sending one, I can’t treat you and a CHF&nbsp;100 fee applies.</strong></span><span lang="de">Haben Sie bereits Permanent Make&#8209;up an den Brauen? Dann schicken Sie mir vor der Buchung ein Foto davon, und ich sage Ihnen, was möglich ist. <strong>Ohne Foto ist keine Behandlung möglich, und es wird eine Gebühr von CHF&nbsp;100 fällig.</strong></span></p>
+          <p><span lang="en">If your brows already have permanent make&#8209;up (PMU), send me a photo before you book and I’ll tell you what is possible.<br><strong>If you come without sending one, I can’t treat you and a CHF&nbsp;100 fee applies.</strong></span><span lang="de">Haben Sie bereits Permanent Make&#8209;up an den Brauen?<br>Dann schicken Sie mir vor der Buchung ein Foto davon, und ich sage Ihnen, was möglich ist.<br><strong>Ohne Foto ist keine Behandlung möglich, und es wird eine Gebühr von CHF&nbsp;100 fällig.</strong></span></p>
           <a class="lnk" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Send it on Instagram</span><span lang="de">Per Instagram senden</span></a>
         </div>
       </div>
@@ -573,7 +575,7 @@ footer a:hover{border-color:var(--ink)}
       <div class="rule">
         <h3><span lang="en">Terms.</span><span lang="de">Klare Bedingungen.</span></h3>
         <div>
-          <p><span lang="en">Treatments cannot be refunded once they are done, and the <strong>touch&#8209;up is booked separately</strong>. By booking, you accept these terms.</span><span lang="de">Nach der Behandlung ist keine Rückerstattung möglich. Die <strong>Nachbehandlung wird separat&nbsp;gebucht</strong>. Mit der Buchung akzeptieren Sie diese Bedingungen.</span></p>
+          <p><span lang="en">Treatments cannot be refunded once they are done, and the <strong>touch&#8209;up is booked separately</strong>.<br>By booking, you accept these terms.</span><span lang="de">Nach der Behandlung ist keine Rückerstattung möglich.<br>Die <strong>Nachbehandlung wird separat&nbsp;gebucht</strong>.<br>Mit der Buchung akzeptieren Sie diese Bedingungen.</span></p>
           <a class="lnk" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Go to the booking page</span><span lang="de">Zur Buchungsseite</span></a>
         </div>
       </div>
@@ -593,12 +595,12 @@ footer a:hover{border-color:var(--ink)}
       <div class="car" data-car>
         <div class="rv-view">
           <div class="rv-track car-track">
-            <div class="rv car-item"><blockquote><span lang="en">“Today I kept looking in the mirror and could have jumped for joy! Finally I have natural brows.”</span><span lang="de">«Heute habe ich mich ständig im Spiegel angeschaut und hätte vor Freude springen können! Endlich habe ich natürliche Augenbrauen.»</span></blockquote><p class="who">Roxana B.<small lang="en">translated from German</small></p></div>
-            <div class="rv car-item"><blockquote><span lang="en">“Elena creates beautiful, very natural brows. After some disappointing experiences with other beauticians, I have finally found the perfect place.”</span><span lang="de">«Elena macht wunderschöne und sehr natürliche Augenbrauen. Nach einigen enttäuschenden Erfahrungen bei anderen Kosmetikerinnen habe ich endlich die perfekte Adresse gefunden.»</span></blockquote><p class="who">Edona<small lang="en">translated from German</small></p></div>
-            <div class="rv car-item"><blockquote><span lang="en">“You can tell straight away that she does her work with a lot of heart. It isn’t just a job, it’s real passion.”</span><span lang="de">«Man merkt sofort, dass sie ihre Arbeit mit ganz viel Herz macht. Es ist nicht einfach nur ein Beruf, sondern echte Leidenschaft.»</span></blockquote><p class="who">Shokha K.<small lang="en">translated from German</small></p></div>
-            <div class="rv car-item"><blockquote><span lang="en">“Elena works very professionally, is warm and makes sure you feel at ease. My brow lifting with shaping and tinting turned out perfect.”</span><span lang="de">«Elena arbeitet sehr professionell, ist herzlich und sorgt dafür, dass man sich wohlfühlt. Mein Brow Lifting mit Formen und Färben ist perfekt geworden.»</span></blockquote><p class="who">Armina<span class="svc"><span lang="en">Brow lifting, shape &amp; tint</span><span lang="de">Browlifting, Formen &amp; Färben</span></span><small lang="en">translated from German</small></p></div>
-            <div class="rv car-item"><blockquote><span lang="en">“Excellent work! She is very thorough, precise, and professional. Her attention to detail was impressive.”</span><span lang="de">«Hervorragende Arbeit! Sie ist sehr gründlich, präzise und professionell. Ihre Liebe zum Detail hat mich beeindruckt.»</span></blockquote><p class="who">Fjolla S.<small lang="de">aus dem Englischen übersetzt</small></p></div>
-            <div class="rv car-item"><blockquote><span lang="en">“Her work is excellent and very clean. I am so happy with my brows. Simply perfect.”</span><span lang="de">«Sie arbeitet sehr gut und sauber. Ich bin sehr zufrieden mit meinen Augenbrauen. Einfach perfekt.»</span></blockquote><p class="who">Margarita P.<small lang="en">translated from German</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“Today I kept looking in the mirror and could have jumped for joy!<br>Finally I have natural brows.”</span><span lang="de">«Heute habe ich mich ständig im Spiegel angeschaut und hätte vor Freude springen können!<br>Endlich habe ich natürliche Augenbrauen.»</span></blockquote><p class="who">Roxana B.<small lang="en">translated from German</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“Elena creates beautiful, very natural brows.<br>After some disappointing experiences with other beauticians, I have finally found the perfect place.”</span><span lang="de">«Elena macht wunderschöne und sehr natürliche Augenbrauen.<br>Nach einigen enttäuschenden Erfahrungen bei anderen Kosmetikerinnen habe ich endlich die perfekte Adresse gefunden.»</span></blockquote><p class="who">Edona<small lang="en">translated from German</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“You can tell straight away that she does her work with a lot of heart.<br>It isn’t just a job, it’s real passion.”</span><span lang="de">«Man merkt sofort, dass sie ihre Arbeit mit ganz viel Herz macht.<br>Es ist nicht einfach nur ein Beruf, sondern echte Leidenschaft.»</span></blockquote><p class="who">Shokha K.<small lang="en">translated from German</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“Elena works very professionally, is warm and makes sure you feel at ease.<br>My brow lifting with shaping and tinting turned out perfect.”</span><span lang="de">«Elena arbeitet sehr professionell, ist herzlich und sorgt dafür, dass man sich wohlfühlt.<br>Mein Brow Lifting mit Formen und Färben ist perfekt geworden.»</span></blockquote><p class="who">Armina<span class="svc"><span lang="en">Brow lifting, shape &amp; tint</span><span lang="de">Browlifting, Formen &amp; Färben</span></span><small lang="en">translated from German</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“Excellent work!<br>She is very thorough, precise, and professional.<br>Her attention to detail was impressive.”</span><span lang="de">«Hervorragende Arbeit!<br>Sie ist sehr gründlich, präzise und professionell.<br>Ihre Liebe zum Detail hat mich beeindruckt.»</span></blockquote><p class="who">Fjolla S.<small lang="de">aus dem Englischen übersetzt</small></p></div>
+            <div class="rv car-item"><blockquote><span lang="en">“Her work is excellent and very clean.<br>I am so happy with my brows.<br>Simply perfect.”</span><span lang="de">«Sie arbeitet sehr gut und sauber.<br>Ich bin sehr zufrieden mit meinen Augenbrauen.<br>Einfach perfekt.»</span></blockquote><p class="who">Margarita P.<small lang="en">translated from German</small></p></div>
           </div>
         </div>
         <div class="car-ctl">
