@@ -15,6 +15,7 @@
 :root{
   --porcelain:#fbf8f5; --pearl:#f4ede7; --nude:#eadcd3; --line:#e2d5cb; --white:#fffdfb;
   --ink:#1e1a1b; --ink-2:#4a4245; --muted:#7a6f73; --champ:#a8854f; --champ-l:#d9c3a0;
+  --blush:#f7e8e6; --peach:#f9ede3; --lilac:#efe9f4; --sage:#e9f0ea;
   --on-ink:#f7f1ec; --on-ink-m:#b9adb0;
   --f-display:"Bodoni Moda", "Didot", Georgia, serif; --f-body:"Jost", system-ui, -apple-system, sans-serif;
   --r-s:8px; --r-m:16px; --r-l:24px;
@@ -34,8 +35,16 @@ h2{font-size:clamp(34px,4.2vw,56px)}
 h3{font-size:clamp(23px,2vw,28px)}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-section{padding:clamp(64px,8vw,112px) 0}
-section + section{border-top:1px solid var(--line)}
+section{padding:clamp(48px,5.5vw,80px) 0}
+/* soft pastel flow: each block starts where the previous one ended */
+.hero{background:linear-gradient(180deg,var(--porcelain),var(--blush))}
+.ba{background:linear-gradient(180deg,var(--blush),var(--peach))}
+.tech{background:linear-gradient(180deg,var(--peach),var(--lilac))}
+.prices{background:linear-gradient(180deg,var(--lilac),var(--porcelain))}
+.healing{background:linear-gradient(180deg,var(--porcelain),var(--sage))}
+.rules{background:linear-gradient(180deg,var(--sage),var(--blush))}
+.voices{background:linear-gradient(180deg,var(--blush),var(--lilac))}
+.visit{background:linear-gradient(180deg,var(--lilac),var(--porcelain))}
 body [lang="de"]{display:none}
 html[data-lang="de"] body [lang="en"]{display:none}
 html[data-lang="de"] body [lang="de"]{display:revert}
@@ -70,7 +79,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .burger{display:none}
 
 /* hero */
-.hero{position:relative;padding:clamp(32px,4.5vw,64px) 0 clamp(72px,8vw,112px);}
+.hero{position:relative;padding:clamp(28px,4vw,56px) 0 clamp(48px,5.5vw,80px)}
 .hero-g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,80px);align-items:stretch}
 .hero-txt{display:flex;flex-direction:column;justify-content:space-between}
 .hero .where{font-size:16px;color:var(--champ);margin-bottom:22px;display:flex;align-items:center;gap:14px}
@@ -89,7 +98,7 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .arch figcaption .s{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 
 /* section heads */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(28px,3.5vw,44px)}
 .head p{color:var(--ink-2);max-width:44ch}
 
 /* before / after */
@@ -105,6 +114,12 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .cmp .tag.l{left:18px}.cmp .tag.r{right:18px}
 .cmp .hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:14px;padding:7px 14px;border-radius:999px;background:var(--white);color:var(--ink-2);pointer-events:none;transition:opacity .4s;white-space:nowrap}
 .cmp.touched .hint{opacity:0}
+.ba-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ba-g{align-items:stretch}
+.ba .cmp{aspect-ratio:auto!important;min-height:240px}
+.ba-txt h2{margin-bottom:18px}
+.ba-txt p{color:var(--ink-2);font-size:clamp(17px,1.4vw,19px);max-width:34ch}
+.ba-txt p + p{margin-top:10px}
 .ba-note{margin-top:22px;font-size:15px;color:var(--muted)}
 .ba-note a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champ-l);transition:border-color .2s}
 .ba-note a:hover{border-color:var(--ink)}
@@ -124,11 +139,11 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 
 /* prices */
 .pwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.pside{display:flex;flex-direction:column;align-self:stretch}
+.pside{position:sticky;top:96px;align-self:start}
 .pside h2{margin-bottom:18px}
 .pside p{color:var(--ink-2);max-width:40ch}
-.pside figure{margin:32px 0 0;flex:1;display:flex;flex-direction:column;min-height:420px}
-.pside figure img{border-radius:var(--r-l);flex:1;min-height:0;height:100%;width:100%;object-fit:cover;object-position:38% 55%;background:var(--nude)}
+.pside figure{margin:26px 0 0}
+.pside figure img{border-radius:var(--r-l);width:100%;height:min(calc(100vh - 330px),560px);min-height:300px;object-fit:cover;object-position:40% 55%;background:var(--nude)}
 .pside figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .plist{display:flex;flex-direction:column;gap:clamp(36px,4vw,52px)}
 .pgroup h3{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
@@ -206,7 +221,7 @@ table.hours{border-collapse:collapse;width:100%}
 .hcard .mapl{display:inline-block;margin-top:18px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champ);padding-bottom:2px;transition:color .2s}
 .hcard .mapl:hover{color:var(--champ)}
 
-footer{color:var(--muted);padding:48px 0;font-size:15px;border-top:1px solid var(--line)}
+footer{color:var(--muted);padding:40px 0;font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;align-items:center}
 footer .brand{color:var(--ink)}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
@@ -242,13 +257,13 @@ footer a:hover{border-color:var(--ink)}
   .hdr .wrap{height:66px}
   .nav.open{top:66px}
   .brand{font-size:23px}
-  .hero-g,.head,.pwrap,.vgrid,.vis{grid-template-columns:minmax(0,1fr)}
+  .hero-g,.head,.pwrap,.vgrid,.vis,.ba-g{grid-template-columns:minmax(0,1fr)}
   .hero .arch{order:-1;width:min(80%,360px);margin:8px auto 0}
   .hero .arch{width:min(74%,330px)}
   .arch figcaption{left:-18px;bottom:-22px;max-width:205px;padding:11px 14px}
   .hero-g > div:first-child{margin-top:12px}
   .arch figcaption strong{font-size:17px}
-  .pside figure{min-height:0}
+  .pside{position:static}
   .pside figure{display:none}
   .tgrid{gap:14px}
   .tc .bd{padding:16px 16px 18px}
@@ -259,6 +274,7 @@ footer a:hover{border-color:var(--ink)}
   .tl .k{font-size:36px}
   .elena .ph{min-height:0;aspect-ratio:1/1}
   .hcard{padding:24px 22px}
+  .ba .cmp{aspect-ratio:1072/416!important;min-height:0}
   .cmp .knob{width:48px;height:48px;margin:-24px 0 0 -24px}
   .cmp .tag{bottom:10px;font-size:13px}.cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
   .cmp .hint{top:10px;font-size:13px}
@@ -277,7 +293,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap">
     <a class="brand" href="#top">Elena Beautyy</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#results"><span lang="en">Before &amp; after</span><span lang="de">Vorher &amp; nachher</span></a>
+      <a href="#results"><span lang="en">Before &amp; After</span><span lang="de">Vorher &amp; Nachher</span></a>
       <a href="#techniques"><span lang="en">Techniques</span><span lang="de">Techniken</span></a>
       <a href="#prices"><span lang="en">Prices</span><span lang="de">Preise</span></a>
       <a href="#healing"><span lang="en">Healing</span><span lang="de">Heilung</span></a>
@@ -298,7 +314,7 @@ footer a:hover{border-color:var(--ink)}
     <div class="hero-txt">
       <p class="where"><span lang="en">Permanent brows in Zürich</span><span lang="de">Permanent Brows in Zürich</span></p>
       <h1><span lang="en">Brows that frame your face.</span><span lang="de">Brauen, die Ihr Gesicht rahmen.</span></h1>
-      <p class="lead"><span lang="en">Nano, 6D, combo and powder brows, drawn by Elena to suit your face.</span><span lang="de">Nano, 6D, Combo und Powder Brows, von Elena passend zu Ihrem Gesicht gezeichnet.</span></p>
+      <p class="lead"><span lang="en">Nano, 6D, combo and powder brows. I draw every shape to suit your face.</span><span lang="de">Nano, 6D, Combo und Powder Brows. Ich zeichne jede Form passend zu Ihrem Gesicht.</span></p>
       <div class="hero-actions">
         <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
         <a class="btn btn-line" href="#prices"><span lang="en">See prices</span><span lang="de">Preise ansehen</span></a>
@@ -307,25 +323,26 @@ footer a:hover{border-color:var(--ink)}
     </div>
     <figure class="arch">
       <div class="frame"><img src="img/hero_combo.jpg" alt="Combo brows by Elena on a client with dark hair" width="932" height="1246" fetchpriority="high"></div>
-      <figcaption><strong><span lang="en">“One of my favourite brows ever.”</span><span lang="de">«Eine meiner liebsten Brauen überhaupt.»</span></strong><span class="s"><span lang="en">Elena, about these combo brows</span><span lang="de">Elena über diese Combo Brows</span></span></figcaption>
+      <figcaption><strong><span lang="en">“One of my favourite brows ever.”</span><span lang="de">«Eine meiner liebsten Brauen überhaupt.»</span></strong><span class="s"><span lang="en">Combo brows</span><span lang="de">Combo Brows</span></span></figcaption>
     </figure>
   </div>
 </section>
 
 <section class="ba" id="results">
-  <div class="wrap">
-    <div class="head">
+  <div class="wrap ba-g">
+    <div class="ba-txt">
       <h2><span lang="en">Same eyes, new brows.</span><span lang="de">Gleiche Augen, neue Brauen.</span></h2>
-      <p><span lang="en">One of Elena’s clients, photographed before and after. Drag the circle to compare.</span><span lang="de">Eine Kundin von Elena, fotografiert vorher und nachher. Ziehen Sie den Kreis zum Vergleichen.</span></p>
+      <p><span lang="en">One of my clients, photographed before and after.</span><span lang="de">Eine meiner Kundinnen, fotografiert vorher und nachher.</span></p>
+      <p><span lang="en">Drag the circle to compare.</span><span lang="de">Ziehen Sie den Kreis zum Vergleichen.</span></p>
+      <p class="ba-note"><span lang="en">Fresh results every week on</span><span lang="de">Jede Woche neue Resultate auf</span> <a href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
     <div class="cmp" data-cmp style="aspect-ratio:1072/416">
-      <img src="img/ba3_after.jpg" alt="After: soft, defined brows" width="1072" height="416" loading="lazy">
-      <div class="before"><img src="img/ba3_before.jpg" alt="Before: very light, sparse brows" width="1072" height="416" loading="lazy"></div>
-      <div class="bar"></div>
-      <span class="tag l"><span lang="en">Before</span><span lang="de">Vorher</span></span><span class="tag r"><span lang="en">After</span><span lang="de">Nachher</span></span><span class="hint"><span lang="en">Drag to compare</span><span lang="de">Zum Vergleichen ziehen</span></span>
-      <button class="knob" type="button" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
-    </div>
-    <p class="ba-note"><span lang="en">Fresh results every week on</span><span lang="de">Jede Woche neue Resultate auf</span> <a href="https://www.instagram.com/elena.beautyy.zh/" target="_blank" rel="noopener">Instagram</a></p>
+    <img src="img/ba3_after.jpg" alt="After: soft, defined brows" width="1072" height="416" loading="lazy">
+    <div class="before"><img src="img/ba3_before.jpg" alt="Before: very light, sparse brows" width="1072" height="416" loading="lazy"></div>
+    <div class="bar"></div>
+    <span class="tag l"><span lang="en">Before</span><span lang="de">Vorher</span></span><span class="tag r"><span lang="en">After</span><span lang="de">Nachher</span></span><span class="hint"><span lang="en">Drag to compare</span><span lang="de">Zum Vergleichen ziehen</span></span>
+    <button class="knob" type="button" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
+  </div>
   </div>
 </section>
 
@@ -333,7 +350,7 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap">
     <div class="head">
       <h2><span lang="en">Four techniques, one signature.</span><span lang="de">Vier Techniken, eine Handschrift.</span></h2>
-      <p><span lang="en">Every photo is Elena’s own work. Not sure which suits you? She advises you at the appointment.</span><span lang="de">Jedes Foto ist Elenas eigene Arbeit. Unsicher, was zu Ihnen passt? Elena berät Sie im Termin.</span></p>
+      <p><span lang="en">Every photo is my own work. Not sure which suits you? I advise you at your appointment.</span><span lang="de">Jedes Foto ist meine eigene Arbeit. Unsicher, was zu Ihnen passt? Ich berate Sie im Termin.</span></p>
     </div>
     <div class="tgrid">
       <a class="tc" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener">
@@ -361,7 +378,7 @@ footer a:hover{border-color:var(--ink)}
     <div class="pside">
       <h2><span lang="en">Prices</span><span lang="de">Preise</span></h2>
       <p><span lang="en">Every line opens the booking page. The touch-up is a separate appointment, 4 to 6 weeks later.</span><span lang="de">Jede Zeile öffnet die Buchungsseite. Die Nachbehandlung ist ein eigener Termin, 4 bis 6 Wochen später.</span></p>
-      <figure><img src="img/t_lift_tall.jpg" alt="Brow lifting by Elena" width="700" height="1136" loading="lazy"><figcaption><span lang="en">Brow lifting by Elena</span><span lang="de">Browlifting von Elena</span></figcaption></figure>
+      <figure><img src="img/t_lift.jpg" alt="Brow lifting by Elena" width="640" height="800" loading="lazy"><figcaption><span lang="en">Brow lifting</span><span lang="de">Browlifting</span></figcaption></figure>
     </div>
     <div class="plist">
       <div class="pgroup">
@@ -415,7 +432,7 @@ footer a:hover{border-color:var(--ink)}
       <div class="rule">
         <h3><span lang="en">Old PMU? Send a photo first.</span><span lang="de">Altes PMU? Zuerst ein Foto.</span></h3>
         <div>
-          <p><span lang="en">If your brows already have permanent make-up, Elena needs a photo before you book. <strong>Without the photo she cannot treat you, and a CHF 100 fee applies.</strong></span><span lang="de">Haben Ihre Brauen bereits Permanent Make-up, braucht Elena vor der Buchung ein Foto. <strong>Ohne Foto ist keine Behandlung möglich, und es fällt eine Gebühr von CHF 100 an.</strong></span></p>
+          <p><span lang="en">If your brows already have permanent make-up, I need a photo before you book. <strong>Without the photo I cannot treat you, and a CHF 100 fee applies.</strong></span><span lang="de">Haben Ihre Brauen bereits Permanent Make-up, brauche ich vor der Buchung ein Foto. <strong>Ohne Foto kann ich Sie nicht behandeln, und es fällt eine Gebühr von CHF 100 an.</strong></span></p>
           <a class="lnk" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Send it on Instagram</span><span lang="de">Per Instagram senden</span></a>
         </div>
       </div>
@@ -435,10 +452,10 @@ footer a:hover{border-color:var(--ink)}
   <div class="wrap vgrid">
     <figure class="elena">
       <div class="ph"><img src="img/elena_work.jpg" alt="Elena at work on a client’s brows" width="613" height="907" loading="lazy"></div>
-      <figcaption><span lang="en">“With every day I fall more in love with this treatment.”</span><span lang="de">«Mit jedem Tag verliebe ich mich mehr in diese Behandlung.»</span><small><span lang="en">Elena, about nano brows</span><span lang="de">Elena über Nano Brows</span></small></figcaption>
+      <figcaption><span lang="en">“With every day I fall more in love with this treatment.”</span><span lang="de">«Mit jedem Tag verliebe ich mich mehr in diese Behandlung.»</span><small><span lang="en">About nano brows</span><span lang="de">Über Nano Brows</span></small></figcaption>
     </figure>
     <div class="vright">
-      <h2><span lang="en">What her clients say.</span><span lang="de">Was Kundinnen sagen.</span></h2>
+      <h2><span lang="en">What my clients say.</span><span lang="de">Was meine Kundinnen sagen.</span></h2>
       <div class="rv-score"><strong>5.0</strong><span class="stars" aria-hidden="true">★★★★★</span><a href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">69 reviews on Setmore</span><span lang="de">69 Bewertungen auf Setmore</span></a></div>
       <div class="car" data-car>
         <div class="rv-view">
@@ -462,7 +479,7 @@ footer a:hover{border-color:var(--ink)}
 <section class="visit" id="visit">
   <div class="wrap vis">
     <div class="vleft">
-      <h2><span lang="en">See you in the studio.</span><span lang="de">Bis bald im Studio.</span></h2>
+      <h2><span lang="en">See you in my studio.</span><span lang="de">Bis bald in meinem Studio.</span></h2>
       <p class="addr"><a href="https://maps.google.com/?q=M%C3%BChlegasse+19,+8001+Z%C3%BCrich" target="_blank" rel="noopener">Mühlegasse 19, 8001 Zürich</a></p>
       <div class="acts">
         <a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a>
