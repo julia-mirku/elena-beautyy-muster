@@ -190,7 +190,6 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 /* healing */
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .tl li{border-top:1px solid var(--champ-l);padding-top:22px}
-.tl .k{display:block;font-family:var(--f-display);font-size:44px;line-height:1;color:var(--champ);margin-bottom:16px}
 .tl .when{font-family:var(--f-display);font-size:clamp(18px,1.35vw,20px);white-space:nowrap;line-height:1.15;margin-bottom:8px}
 .tl p{font-size:15.5px;color:var(--ink-2)}
 
@@ -206,11 +205,9 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .rule h3{margin-bottom:12px}
 .rule{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--white),var(--porcelain) 85%);box-shadow:0 22px 50px -40px rgba(74,48,52,.4)}
 .rule::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--champ-l),var(--champ),var(--champ-l))}
-.rnum{position:absolute;top:14px;right:22px;font-family:var(--f-display);font-size:78px;line-height:1;color:var(--champ);opacity:.13;pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
 .ric{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--blush);color:var(--btn);margin-bottom:20px;transition:background-color .3s,color .3s,transform .4s var(--ease)}
 .ric svg{width:27px;height:27px}
 .rule:hover .ric,.rule:active .ric{background:var(--btn);color:var(--on-ink);transform:rotate(-6deg) scale(1.05)}
-.rule:hover .rnum,.rule:active .rnum{opacity:.24;transform:translateY(-3px)}
 .rule:hover{box-shadow:0 30px 60px -36px rgba(74,48,52,.45)}
 .rule p{color:var(--ink-2);font-size:16px}
 .rule p strong{color:var(--ink);font-weight:500}
@@ -294,8 +291,8 @@ table.hours{border-collapse:collapse;width:100%}
 .hcard .mapl{display:inline-block;margin-top:18px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champ);padding-bottom:2px;transition:color .2s}
 .hcard .mapl:hover{color:var(--champ)}
 
-footer{color:var(--muted);padding:40px 0;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;align-items:center}
+footer{color:var(--muted);padding:18px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
 footer .brand{color:var(--ink)}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
 footer a:hover{border-color:var(--ink)}
@@ -342,9 +339,9 @@ main > section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-e
 main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12% 24%,rgba(236,196,198,.38),transparent 72%),radial-gradient(40% 36% at 92% 80%,rgba(255,255,255,.85),transparent 70%),radial-gradient(28% 28% at 70% 12%,rgba(244,214,214,.26),transparent 70%)}
 /* soft response on hover (and on tap via :active) */
 .tl li{transition:transform .3s var(--ease),border-color .3s}
-.tl li .k{transition:color .3s}
+.tl .when{transition:color .3s}
 .tl li:hover,.tl li:active{transform:translateY(-4px);border-color:var(--champ)}
-.tl li:hover .k,.tl li:active .k{color:var(--btn)}
+.tl li:hover .when,.tl li:active .when{color:var(--btn)}
 .hours td{transition:background-color .2s,color .2s}
 .hours td:first-child{padding-left:8px}.hours td:last-child{padding-right:8px}
 .hours tr:hover td,.hours tr:active td{background:var(--blush);color:var(--ink)}
@@ -380,8 +377,11 @@ main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12%
   .arch figcaption{right:0;left:20%}
   .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tl{grid-template-columns:minmax(0,1fr);gap:0}
-  .tl li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 24px;padding:22px 0 24px}
-  .tl .k{grid-row:span 2;margin:0}
+  .tl li{padding:20px 0 22px}
+  footer{padding:14px 0}
+  footer .wrap{gap:4px 20px}
+  footer .brand{font-size:19px}
+  .fmeta{gap:4px 20px}
 }
 @media (max-width:1020px){
   .nav{display:none}
@@ -449,8 +449,6 @@ main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12%
   .ph-nano img{object-position:32% 50%}.ph-6d img{object-position:28% 50%}.ph-combo img{object-position:50% 50%}.ph-powder img{object-position:50% 50%}
   .allrv{margin-left:0;flex-basis:100%;margin-top:8px}
   .rule{display:block;padding:26px 22px}
-  .tl li{grid-template-columns:64px minmax(0,1fr);gap:0 16px}
-  .tl .k{font-size:36px}
   .elena .ph{min-height:0;aspect-ratio:1/1}
   .hcard{padding:24px 22px}
   .ba-view{margin:0 calc(-1 * var(--gut) + 6px);padding:6px;border-radius:20px}
@@ -642,11 +640,11 @@ main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12%
       <p><span lang="en">Fresh brows look darker on day one.<br>That’s normal.<br>Here is how they settle:</span><span lang="de">Frisch pigmentierte Brauen wirken am ersten Tag dunkler – das ist ganz normal.<br>So verändern sie sich in den Wochen danach.</span></p>
     </div>
     <ol class="tl">
-      <li><span class="k">01</span><p class="when"><span lang="en">The appointment</span><span lang="de">Der Termin</span></p><p><span lang="en"><strong>2 to 3 hours</strong>, including drawing the shape on your face.</span><span lang="de"><strong>2 bis 3 Stunden</strong>, inklusive Vorzeichnen der Form.</span></p></li>
-      <li><span class="k">02</span><p class="when"><span lang="en">First days</span><span lang="de">Erste Tage</span></p><p><span lang="en">The colour looks <strong>stronger</strong> than the final result.</span><span lang="de">Die Farbe wirkt <strong>kräftiger</strong> als das Endresultat.</span></p></li>
-      <li><span class="k">03</span><p class="when"><span lang="en">After 2 weeks</span><span lang="de">Nach 2 Wochen</span></p><p><span lang="en">Healed and <strong>30 to 40% lighter</strong>, depending on your skin.</span><span lang="de">Verheilt und <strong>30 bis 40&nbsp;% heller</strong>, je nach Hauttyp.</span></p></li>
-      <li><span class="k">04</span><p class="when"><span lang="en">Weeks 4 to 6</span><span lang="de">Woche 4 bis 6</span></p><p><span lang="en">The <strong>touch&#8209;up</strong> fills in any lighter spots.</span><span lang="de">Die <strong>Nachbehandlung</strong> gleicht hellere Stellen&nbsp;aus.</span></p></li>
-      <li><span class="k">05</span><p class="when"><span lang="en">Every 6 to 12 months</span><span lang="de">Alle 6 bis 12 Monate</span></p><p><span lang="en">A short <strong>refresh</strong> keeps the shape crisp.</span><span lang="de">Eine kurze <strong>Auffrischung</strong> erhält die klare Form.</span></p></li>
+      <li><p class="when"><span lang="en">The appointment</span><span lang="de">Der Termin</span></p><p><span lang="en"><strong>2 to 3 hours</strong>, including drawing the shape on your face.</span><span lang="de"><strong>2 bis 3 Stunden</strong>, inklusive Vorzeichnen der Form.</span></p></li>
+      <li><p class="when"><span lang="en">First days</span><span lang="de">Erste Tage</span></p><p><span lang="en">The colour looks <strong>stronger</strong> than the final result.</span><span lang="de">Die Farbe wirkt <strong>kräftiger</strong> als das Endresultat.</span></p></li>
+      <li><p class="when"><span lang="en">After 2 weeks</span><span lang="de">Nach 2 Wochen</span></p><p><span lang="en">Healed and <strong>30 to 40% lighter</strong>, depending on your skin.</span><span lang="de">Verheilt und <strong>30 bis 40&nbsp;% heller</strong>, je nach Hauttyp.</span></p></li>
+      <li><p class="when"><span lang="en">Weeks 4 to 6</span><span lang="de">Woche 4 bis 6</span></p><p><span lang="en">The <strong>touch&#8209;up</strong> fills in any lighter spots.</span><span lang="de">Die <strong>Nachbehandlung</strong> gleicht hellere Stellen&nbsp;aus.</span></p></li>
+      <li><p class="when"><span lang="en">Every 6 to 12 months</span><span lang="de">Alle 6 bis 12 Monate</span></p><p><span lang="en">A short <strong>refresh</strong> keeps the shape crisp.</span><span lang="de">Eine kurze <strong>Auffrischung</strong> erhält die klare Form.</span></p></li>
     </ol>
     <div class="cta"><a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a></div>
   </div>
@@ -659,7 +657,7 @@ main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12%
     </div>
     <div class="rgrid">
       <div class="rule">
-        <span class="rnum" aria-hidden="true">01</span><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span>
+        <span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span>
         <h3><span lang="en">Previous PMU?<br>Send a photo first.</span><span lang="de">Altes PMU?<br>Zuerst ein Foto.</span></h3>
         <div>
           <p><span lang="en">If your brows already have permanent make&#8209;up (PMU), send me a photo before you book and I’ll tell you what is possible.<br><strong>If you come without sending one, I can’t treat you and a CHF&nbsp;100 fee applies.</strong></span><span lang="de">Haben Sie bereits Permanent Make&#8209;up an den Brauen?<br>Dann schicken Sie mir vor der Buchung ein Foto davon, und ich sage Ihnen, was möglich ist.<br><strong>Ohne Foto ist keine Behandlung möglich, und es wird eine Gebühr von CHF&nbsp;100 fällig.</strong></span></p>
@@ -667,7 +665,7 @@ main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12%
         </div>
       </div>
       <div class="rule">
-        <span class="rnum" aria-hidden="true">02</span><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l2 2 3.5-3.5"/></svg></span>
+        <span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l2 2 3.5-3.5"/></svg></span>
         <h3><span lang="en">Plans changed?</span><span lang="de">Etwas dazwischen&shy;gekommen?</span></h3>
         <div>
           <p><span lang="en">Cancel or reschedule your appointment <strong>at least 24&nbsp;hours in advance</strong>, directly on the booking page.</span><span lang="de">Sie können Ihren Termin <strong>bis spätestens 24&nbsp;Stunden vorher</strong> direkt auf der Buchungsseite absagen oder verschieben.</span></p>
@@ -675,7 +673,7 @@ main > section:nth-child(even)::before{background:radial-gradient(40% 36% at 12%
         </div>
       </div>
       <div class="rule">
-        <span class="rnum" aria-hidden="true">03</span><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></span>
+        <span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></span>
         <h3><span lang="en">Terms.</span><span lang="de">Klare Bedingungen.</span></h3>
         <div>
           <p><span lang="en">Treatments cannot be refunded once they are done, and the <strong>touch&#8209;up is booked separately</strong>.<br>By booking, you accept these terms.</span><span lang="de">Nach der Behandlung ist keine Rückerstattung möglich.<br>Die <strong>Nachbehandlung wird separat&nbsp;gebucht</strong>.<br>Mit der Buchung akzeptieren Sie diese Bedingungen.</span></p>
