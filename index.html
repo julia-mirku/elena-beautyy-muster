@@ -98,7 +98,8 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .hero > .wrap{width:100%}
 /* one scene from the world of the studio fills the whole first screen; a porcelain veil on the left keeps the words calm and melts into it */
 .hero-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(252,246,246,.97) 0%,rgba(252,246,246,.9) 30%,rgba(252,246,246,.55) 50%,rgba(252,246,246,0) 70%),linear-gradient(0deg,var(--porcelain) 0%,rgba(252,246,246,0) 16%)}
+.hero-soft{position:absolute;inset:0;z-index:-2;pointer-events:none;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 46%,transparent 66%);mask-image:linear-gradient(90deg,#000 0,#000 46%,transparent 66%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(252,246,246,.97) 0%,rgba(252,246,246,.95) 36%,rgba(252,246,246,.86) 44%,rgba(252,246,246,.6) 53%,rgba(252,246,246,.28) 63%,rgba(252,246,246,.08) 72%,rgba(252,246,246,0) 80%),linear-gradient(0deg,var(--porcelain) 0%,rgba(252,246,246,0) 16%)}
 main > section.hero::after{display:none}
 .hero .where{text-transform:uppercase;letter-spacing:.26em;font-size:12.5px;color:var(--brass);font-weight:500}
 .hero .where::before{background:var(--brass)}
@@ -470,6 +471,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .hero-g,.head,.pwrap,.vgrid,.vis,.ba-g{grid-template-columns:minmax(0,1fr)}
   .hero{min-height:0;display:block}
   .hero-scene{height:min(78vw,380px);object-position:66% 50%}
+  .hero-soft{display:none}
   .hero::before{background:linear-gradient(180deg,rgba(252,246,246,0) 0,rgba(252,246,246,.35) min(46vw,220px),rgba(252,246,246,.96) min(78vw,380px),var(--porcelain) 100%)}
   .hero .arch{order:-1;width:min(80%,360px);margin:8px auto 0}
   .hero .arch{width:min(56%,210px)}
@@ -544,7 +546,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 
 <main id="top">
 <section class="hero" id="hero">
-  <img class="hero-scene" src="img/hero_scene.webp" alt="" width="2400" height="1340" fetchpriority="high">
+  <img class="hero-scene" src="img/hero_scene.webp" alt="" width="2400" height="1340" fetchpriority="high"><span class="hero-soft" aria-hidden="true"></span>
   <div class="wrap hero-g">
     <div class="hero-txt">
       <p class="where"><span lang="en">Permanent brows in Zürich</span><span lang="de">Permanent Brows in Zürich</span></p>
