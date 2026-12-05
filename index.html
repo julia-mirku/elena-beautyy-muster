@@ -175,8 +175,9 @@ main > section.hero::after{display:none}
 .tc:hover .meta span{border-color:var(--ink)}
 
 /* prices */
-.pgrid{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:start}
-.pfig{width:100%;justify-self:stretch;align-self:start;height:var(--pfh,auto)}
+.pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,2.4vw,36px);align-items:start}
+.pfig{width:calc(var(--pfh,520px) * .554);justify-self:stretch;align-self:start;height:var(--pfh,auto)}
+.pfig .frame img{object-position:69.4% 40%}
 .pfig .frame{height:100%;aspect-ratio:auto}
 .pfig figcaption{left:14px;right:14px;bottom:14px;min-height:0;padding:14px 16px}
 .pfig figcaption strong{font-size:18px}
