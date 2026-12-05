@@ -14,7 +14,7 @@
 /* critique: porcelain and pearl, ink type, one champagne hairline; the photographs carry the colour */
 :root{
   --porcelain:#fcf6f6; --pearl:#f6eceb; --nude:#eedcda; --line:#ecd8d7; --white:#fffbfb;
-  --ink:#2b2124; --ink-2:#4a4245; --muted:#7a6f73; --champ:#9e625f; --champ-l:#e3c9c3;
+  --ink:#2b2124; --ink-2:#4a4245; --muted:#7a6f73; --champ:#9e625f; --brass:#876640; --brass-l:#c7a77c; --champ-l:#e3c9c3;
   --blush:#f5e3e3; --btn:#4a3034; --btn-h:#5c3d42;
   --water:#e7dfe2; --park:#efe6e1; --bld:#f1e6e2;
   --on-ink:#f7f1ec; --on-ink-m:#b9adb0;
@@ -32,6 +32,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 p,li,td,dd,figcaption,blockquote{text-wrap:pretty}
 h1 span[lang="de"]{font-size:.84em}
+.hero-txt{container-type:inline-size}.hero h1 span[lang="de"]{font-size:min(.84em,11cqi)}
 .rule h3 span[lang="de"]{font-size:.86em}
 .ba h2 span[lang="de"]{font-size:.95em}
 .btn,.nav a,nav a,.hdr button,.rating,.mapl{white-space:nowrap}
@@ -45,7 +46,7 @@ section{padding:clamp(48px,5.5vw,80px) 0}
 /* soft pastel flow: each block starts where the previous one ended */
 :root{--tex:none}
 html[data-tex="3"]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero{background:linear-gradient(180deg,var(--porcelain),var(--blush) 72%,var(--porcelain))}
+.hero{background:var(--blush)}
 .ba{background:var(--porcelain)}
 .tech,.prices{background:var(--porcelain)}
 .healing{background:linear-gradient(180deg,var(--porcelain),var(--blush))}
@@ -93,8 +94,15 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .burger{display:none}
 
 /* hero */
-.hero{position:relative;padding:clamp(28px,4vw,56px) 0 clamp(48px,5.5vw,80px)}
-.hero-g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,80px);align-items:stretch}
+.hero{position:relative;overflow:hidden;padding:clamp(40px,5vw,72px) 0 clamp(64px,7vw,104px);min-height:min(calc(100vh - 110px),860px);display:flex;align-items:center}
+.hero > .wrap{width:100%}
+/* one scene from the world of the studio fills the whole first screen; a porcelain veil on the left keeps the words calm and melts into it */
+.hero-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(252,246,246,.97) 0%,rgba(252,246,246,.9) 30%,rgba(252,246,246,.55) 50%,rgba(252,246,246,0) 70%),linear-gradient(0deg,var(--porcelain) 0%,rgba(252,246,246,0) 16%)}
+main > section.hero::after{display:none}
+.hero .where{text-transform:uppercase;letter-spacing:.26em;font-size:12.5px;color:var(--brass);font-weight:500}
+.hero .where::before{background:var(--brass)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,.78fr);gap:clamp(28px,3.6vw,56px);align-items:center}
 .hero-txt{display:flex;flex-direction:column;justify-content:space-between}
 .hero .where{font-size:16px;color:var(--champ);margin-bottom:22px;display:flex;align-items:center;gap:14px}
 .hero .where::before{content:"";width:44px;height:1px;background:var(--champ)}
@@ -110,7 +118,8 @@ html[data-lang="de"] body [lang="de"]{display:revert}
 .ig:focus-visible,.igp:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
 .rating:hover{border-color:var(--champ);color:var(--ink)}
 .stars{color:var(--champ);letter-spacing:2px;font-size:14px}
-.arch{position:relative;justify-self:center;align-self:center;width:min(100%,440px);margin:0}
+.arch{position:relative;justify-self:center;align-self:center;width:min(100%,340px);margin:0}
+.arch .frame{outline:1px solid var(--brass-l);outline-offset:8px}
 .arch .frame{position:relative;border-radius:999px 999px var(--r-l) var(--r-l);overflow:hidden;aspect-ratio:3/4;background:var(--nude);box-shadow:0 40px 80px -50px rgba(74,48,52,.55)}
 .arch .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .arch figcaption{position:absolute;left:38%;right:-34px;bottom:-34px;min-height:17%;display:flex;flex-direction:column;justify-content:center;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;box-shadow:0 24px 50px -32px rgba(74,48,52,.5)}
@@ -459,6 +468,9 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   .nav.open{top:66px}
   .brand{font-size:23px}
   .hero-g,.head,.pwrap,.vgrid,.vis,.ba-g{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0;display:block}
+  .hero-scene{height:min(78vw,380px);object-position:66% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(252,246,246,0) 0,rgba(252,246,246,.35) min(46vw,220px),rgba(252,246,246,.96) min(78vw,380px),var(--porcelain) 100%)}
   .hero .arch{order:-1;width:min(80%,360px);margin:8px auto 0}
   .hero .arch{width:min(56%,210px)}
   .arch figcaption{left:16%;right:-64px;bottom:-22px;min-height:0;padding:10px 14px}
@@ -532,6 +544,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 
 <main id="top">
 <section class="hero" id="hero">
+  <img class="hero-scene" src="img/hero_scene.webp" alt="" width="2400" height="1340" fetchpriority="high">
   <div class="wrap hero-g">
     <div class="hero-txt">
       <p class="where"><span lang="en">Permanent brows in Zürich</span><span lang="de">Permanent Brows in Zürich</span></p>
