@@ -873,7 +873,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
   document.addEventListener('touchstart',function(){},{passive:true});
   /* paper texture runs on without a seam from block to block */
   function texAlign(){document.querySelectorAll('main > section').forEach(function(sec){var y=sec.getBoundingClientRect().top+scrollY;sec.style.setProperty('--ty',(-(y%640))+'px')})}
-  texAlign();addEventListener('load',texAlign);addEventListener('resize',texAlign);
+  texAlign();addEventListener('load',texAlign);addEventListener('resize',texAlign);if(window.ResizeObserver){var tq;new ResizeObserver(function(){cancelAnimationFrame(tq);tq=requestAnimationFrame(texAlign)}).observe(document.querySelector('main'))}
   /* after-care steps: the line draws and the steps rise once, when the block comes into view */
   (function(){var tl=document.querySelector('.tl');if(!tl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     tl.classList.add('anim');var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){tl.classList.add('on');o.disconnect()}},{threshold:.25});o.observe(tl)})();
