@@ -904,9 +904,11 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     var sx=0,sy=0,on=false;stage.addEventListener('pointerdown',function(e){on=true;sx=e.clientX;sy=e.clientY});
     stage.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){turn(dx<0?1:-1)}});
     stage.addEventListener('click',function(e){if(Math.abs(e.clientX-sx)>50)e.preventDefault()},true);
-    size();render();
-    var t,pend=false,cv=null,cvWait=false;function relay(){if(busy&&!cvWait){pend=true;return}pend=false;var pf=document.querySelector('.pfig');if(pf)pf.style.removeProperty('--pfh');size();render();if(pf&&!matchMedia('(max-width:1020px)').matches)pf.style.setProperty('--pfh',stage.offsetHeight+'px');if(cv){var one=per()===1;cv.style.left=one?'0':'';cv.style.width=one?'100%':''}}
-    addEventListener('resize',function(){clearTimeout(t);t=setTimeout(relay,150)});if(mq.addEventListener)mq.addEventListener('change',relay);
+    var pf=document.querySelector('.pfig'),pmq=matchMedia('(max-width:1020px)');
+    function setPf(){if(!pf)return;if(pmq.matches){pf.style.removeProperty('--pfh');return}pf.style.setProperty('--pfh',Math.ceil(Math.max(hs[0]||0,hs[1]||0,520))+'px')}
+    size();render();setPf();
+    var t,pend=false,cv=null,cvWait=false;function relay(){if(busy&&!cvWait){pend=true;return}pend=false;if(pf)pf.style.removeProperty('--pfh');size();render();setPf();if(cv){var one=per()===1;cv.style.left=one?'0':'';cv.style.width=one?'100%':''}}
+    addEventListener('resize',function(){clearTimeout(t);t=setTimeout(relay,150)});if(mq.addEventListener)mq.addEventListener('change',relay);if(pmq.addEventListener)pmq.addEventListener('change',relay);
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){size();render()},50)})});
     /* the cover opens once, when the book comes into view */
     if(!rm.matches&&'IntersectionObserver' in window){cv=document.createElement('div');cvWait=true;cv.className='leaf';cv.setAttribute('aria-hidden','true');if(per()===1){cv.style.left='0';cv.style.width='100%'}
@@ -943,6 +945,6 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 })();
 </script>
 <script>(function(){var t=new URLSearchParams(location.search).get('tex');if(t==='3')document.documentElement.setAttribute('data-tex',t)})();</script>
-<script>(function(){var f=document.querySelector('.pfig'),st=document.querySelector('.book-stage');if(!f||!st||!window.ResizeObserver)return;var mq=matchMedia('(max-width:1020px)');function u(){if(mq.matches){f.style.removeProperty('--pfh');return}f.style.setProperty('--pfh',st.offsetHeight+'px')}new ResizeObserver(u).observe(st);mq.addEventListener('change',u);u()})();</script>
+
 </body>
 </html>
