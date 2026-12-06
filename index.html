@@ -370,6 +370,7 @@ footer a:hover{border-color:var(--ink)}
 .cover .cs{font-size:15px;color:var(--champ-l)}
 .cover .cl{width:56px;height:1px;background:var(--champ-l)}
 .bend{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;min-height:100%}
+.bend-rows{align-self:stretch;margin-bottom:6px}
 .bend-k{font-family:var(--f-display);font-size:32px;color:var(--ink)}
 .bend-t{color:var(--ink-2);font-size:16px;max-width:30ch}
 .bend .cta{margin:6px 0 0}
@@ -685,11 +686,11 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Brow + lash lifting</span><span lang="de">Browlifting + Wimpernlifting</span><small class="sub"><span lang="en">lash &amp; brow lamination</span><span lang="de">Wimpern- und Augenbrauenlaminierung</span></small></span><span class="pr"><small>CHF</small>170</span><span class="d"><span lang="en">1 h 30 min</span><span lang="de">1 Std. 30 Min.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Brow lifting, shape &amp; tint</span><span lang="de">Browlifting, Formen &amp; Färben</span></span><span class="pr"><small>CHF</small>100</span><span class="d"><span lang="en">1 hour</span><span lang="de">1 Std.</span></span></a>
         <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Korean lash lifting</span><span lang="de">Koreanisches Wimpernlifting</span></span><span class="pr"><small>CHF</small>90</span><span class="d"><span lang="en">1 hour, lasts 6 to 8 weeks. No extensions, no daily styling.</span><span lang="de">1 Std., hält 6 bis 8 Wochen. Ohne Extensions, ohne tägliches Styling.</span></span></a>
-        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Brow lifting &amp; shape</span><span lang="de">Browlifting &amp; Formen</span></span><span class="pr"><small>CHF</small>85</span><span class="d"><span lang="en">1 hour</span><span lang="de">1 Std.</span></span></a>
-        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Shape &amp; tint</span><span lang="de">Formen &amp; Färben</span></span><span class="pr"><small>CHF</small>50</span><span class="d"><span lang="en">30 min</span><span lang="de">30 Min.</span></span></a>
-        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Shape only</span><span lang="de">Nur Formen</span></span><span class="pr"><small>CHF</small>35</span><span class="d"><span lang="en">20 min</span><span lang="de">20 Min.</span></span></a>
-      </div>
+        </div>
             <div class="bpage bend">
+        <div class="bend-rows"><a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Brow lifting &amp; shape</span><span lang="de">Browlifting &amp; Formen</span></span><span class="pr"><small>CHF</small>85</span><span class="d"><span lang="en">1 hour</span><span lang="de">1 Std.</span></span></a>
+        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Shape &amp; tint</span><span lang="de">Formen &amp; Färben</span></span><span class="pr"><small>CHF</small>50</span><span class="d"><span lang="en">30 min</span><span lang="de">30 Min.</span></span></a>
+        <a class="row" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span class="n"><span lang="en">Shape only</span><span lang="de">Nur Formen</span></span><span class="pr"><small>CHF</small>35</span><span class="d"><span lang="en">20 min</span><span lang="de">20 Min.</span></span></a></div>
         <p class="bend-k">Elena Beautyy</p>
         <div class="cta"><a class="btn btn-main" href="https://elenabeautyy.setmore.com/" target="_blank" rel="noopener"><span lang="en">Book your appointment</span><span lang="de">Termin buchen</span></a><a class="btn btn-line" href="https://ig.me/m/elena.beautyy.zh" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="de">Auf Instagram schreiben</span></a></div>
       </div>
@@ -886,7 +887,8 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     function put(el,k){while(el.firstChild)el.removeChild(el.firstChild);if(pages[k]){el.appendChild(pages[k]);el.setAttribute('data-n',k+1)}else el.removeAttribute('data-n')}
     function clone(k){var d=document.createElement('div');if(pages[k]){var c=pages[k].cloneNode(true);c.querySelectorAll('a,button').forEach(function(a){a.setAttribute('tabindex','-1')});d.appendChild(c)}return d}
     var hs=[];function size(){var ob=stage.style.getPropertyValue('--bookh');stage.style.transition='none';stage.style.setProperty('--bookh','0px');hs=pages.map(function(p,k){put(L,k);return L.offsetHeight});if(ob)stage.style.setProperty('--bookh',ob);else stage.style.removeProperty('--bookh');stage.offsetHeight;stage.style.transition=''}
-    function fit(k){var n=per(),h=Math.max(hs[k]||0,n===2?(hs[k+1]||0):0);stage.style.setProperty('--bookh',Math.ceil(Math.max(h,520))+'px')}
+    function bookH(){return Math.ceil(Math.max.apply(null,hs.concat([520])))}
+    function fit(k){stage.style.setProperty('--bookh',bookH()+'px')}
     function render(){var n=per();i=i-(i%n);fit(i);put(L,i);if(n===2)put(Rp,i+1);var last=Math.min(i+n,pages.length);
       cnt.textContent=(n===2&&pages[i+1]?(i+1)+'–'+(i+2):(i+1))+' / '+pages.length;bp.disabled=i===0;bn.disabled=i+n>=pages.length}
     function turn(dir){var n=per();if(busy)return;var to=i+dir*n;if(to<0||to>=pages.length)return;busy=true;
@@ -905,11 +907,11 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
     stage.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){turn(dx<0?1:-1)}});
     stage.addEventListener('click',function(e){if(Math.abs(e.clientX-sx)>50)e.preventDefault()},true);
     var pf=document.querySelector('.pfig'),pmq=matchMedia('(max-width:1020px)');
-    function setPf(){if(!pf)return;if(pmq.matches){pf.style.removeProperty('--pfh');return}pf.style.setProperty('--pfh',Math.ceil(Math.max(hs[0]||0,hs[1]||0,520))+'px')}
+    function setPf(){if(!pf)return;if(pmq.matches){pf.style.removeProperty('--pfh');return}pf.style.setProperty('--pfh',bookH()+'px')}
     size();render();setPf();
     var t,pend=false,cv=null,cvWait=false;function relay(){if(busy&&!cvWait){pend=true;return}pend=false;if(pf)pf.style.removeProperty('--pfh');size();render();setPf();if(cv){var one=per()===1;cv.style.left=one?'0':'';cv.style.width=one?'100%':''}}
     addEventListener('resize',function(){clearTimeout(t);t=setTimeout(relay,150)});if(mq.addEventListener)mq.addEventListener('change',relay);if(pmq.addEventListener)pmq.addEventListener('change',relay);
-    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){size();render()},50)})});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(relay,50)})});
     /* the cover opens once, when the book comes into view */
     if(!rm.matches&&'IntersectionObserver' in window){cv=document.createElement('div');cvWait=true;cv.className='leaf';cv.setAttribute('aria-hidden','true');if(per()===1){cv.style.left='0';cv.style.width='100%'}
       cv.innerHTML='<div class="face cover"><span class="ck">Elena Beautyy</span><span class="cl"></span><span class="cs">'+(root.getAttribute('data-lang')==='de'?'Preise':'Prices')+'</span></div><div class="face back bk"></div>';
