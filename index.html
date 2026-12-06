@@ -548,40 +548,38 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 .vsw button[aria-pressed="true"]{background:var(--btn);color:var(--white)}
 .vsw button:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
 .vopt{display:none}
-#visit[data-v="0"] .vopt0,#visit[data-v="2"] .vopt2{display:block}
-.vroute{position:relative;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);min-height:340px;text-decoration:none;color:var(--ink);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
-.vroute:hover{border-color:var(--champ-l);box-shadow:0 26px 56px -34px rgba(74,48,52,.45)}
-.vroute:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
-.vbtn{flex:none;padding:13px 22px;font-size:15px}
-.vroute{background:var(--white)}
-.r-river path{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round}
-.r-river .r-wave{stroke:var(--champ-l);stroke-width:1.4}
-.r-rl{font:italic 400 15px var(--f-display);fill:var(--muted)}
-.r-bridge path{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.55}
-.r-base{fill:none;stroke:var(--pearl);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
-.r-line{fill:none;stroke:var(--champ);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.js .vroute:not(.go) .r-line{stroke-dashoffset:var(--len,600);stroke-dasharray:var(--len,600)}
-.vroute.go .r-line{stroke-dasharray:var(--len,600);stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.45,0,.25,1)}
-.r-tram rect{fill:var(--white);stroke:var(--ink-2);stroke-width:1.6}.r-tram .r-win{fill:var(--pearl);stroke-width:1.3}.r-tram path{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round}.r-tram circle{fill:var(--ink-2)}
-.r-l{font:400 15px var(--f-body);fill:var(--ink-2)}.r-ls{fill:var(--muted)}
-.r-walker{fill:var(--btn);stroke:var(--white);stroke-width:2}
-.js .vroute:not(.go) .r-walker{opacity:0}
-.r-pill rect{fill:var(--white);stroke:var(--champ-l)}.r-pill text{font:500 15px var(--f-body);fill:var(--ink)}
-.r-man circle{fill:var(--champ)}.r-man path{fill:none;stroke:var(--champ);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.r-ring{fill:var(--pearl)}
-.r-drop{fill:var(--champ);stroke:var(--white);stroke-width:1.5;stroke-linejoin:round}.r-dot{fill:var(--white)}
-.r-tag rect{fill:var(--white);stroke:var(--champ-l)}.r-name{font:400 22px var(--f-display);fill:var(--ink)}
-.r-goal,.r-tag,.r-pill{transition:opacity .5s,transform .6s var(--ease)}
-.js .vroute:not(.go) .r-goal{opacity:0;transform:translateY(-14px)}
-.js .vroute:not(.go) .r-tag{opacity:0;transform:translateY(8px)}
+#visit[data-v="0"] .vopt0,#visit[data-v="2"] .vopt2,#visit[data-v="3"] .vopt3{display:block}
+.vcard{position:relative;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);min-height:340px;text-decoration:none;color:var(--ink);transition:box-shadow .35s,border-color .35s}
+.vcard:hover{border-color:var(--champ-l);box-shadow:0 26px 56px -34px rgba(74,48,52,.45)}
+.vcard:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .8s var(--ease)}
+.vcard:hover img{transform:scale(1.03)}
+.vcard .over{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 16px 16px 22px;border-radius:var(--r-m);background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(8px)}
+.vcard .over b{display:block;font:400 24px/1.15 var(--f-display);color:var(--ink)}
+.vcard .over small{display:block;margin-top:4px;font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){.vcard{min-height:0;height:240px}.vcard .over{left:10px;right:10px;bottom:10px;padding:12px 12px 12px 16px}.vcard .over b{font-size:20px}.vcard .over small{font-size:14px}}
+.vroute{display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.5vw,32px);min-height:340px}
+#visit[data-v="2"] .vroute{display:flex}
+.vr-draw{display:block;width:100%;max-width:440px;margin-top:auto;text-decoration:none;border-radius:var(--r-m)}
+.vr-draw:focus-visible{outline:2px solid var(--champ);outline-offset:6px}
+.vr-draw svg{display:block;width:100%;height:auto;overflow:visible}
+.vroute .vbtn{margin-top:auto;align-self:stretch;justify-content:center}
+.r-base{fill:none;stroke:var(--champ-l);stroke-opacity:.35;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.r-line{fill:none;stroke:var(--champ);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.js .vroute:not(.go) .r-line{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+.vroute.go .r-line{stroke-dasharray:var(--len,600);stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease) .2s}
+.r-tram rect{fill:var(--white);stroke:var(--ink-2);stroke-width:1.4}.r-tram .r-win{fill:var(--pearl);stroke-width:1.1}.r-tram path{fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-linecap:round}.r-tram circle{fill:var(--ink-2)}
+.r-l{font:400 14px var(--f-body);fill:var(--ink-2)}
+.r-name{font:400 22px var(--f-display);fill:var(--ink)}
+.r-pill rect{fill:var(--white);stroke:var(--champ-l)}.r-pill text{font:500 14px var(--f-body);fill:var(--champ)}
+.r-ring{fill:var(--white);stroke:var(--champ);stroke-width:2}.r-dot{fill:var(--champ)}
+.r-goal,.r-pill{transition:opacity .5s,transform .5s var(--ease)}
+.js .vroute:not(.go) .r-goal{opacity:0;transform:scale(.6)}
 .js .vroute:not(.go) .r-pill{opacity:0}
-.vroute.go .r-pill{transition-delay:.9s}.vroute.go .r-goal{transition-delay:2s}.vroute.go .r-tag{transition-delay:2.2s}
-.vroute:hover .r-drop{fill:var(--btn)}
-@media (prefers-reduced-motion:reduce){.js .vroute .r-line{stroke-dasharray:none!important;stroke-dashoffset:0!important}.js .vroute .r-goal,.js .vroute .r-tag,.js .vroute .r-pill{opacity:1!important;transform:none!important}.r-walker{display:none}}
-
-.vroute svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.vroute .vbtn{position:absolute;right:16px;bottom:16px}
-@media (max-width:760px){.vroute{min-height:0;height:240px}.vsw-w{justify-content:flex-start}.vroute .vbtn{right:10px;bottom:10px}}
+.vroute.go .r-pill{transition-delay:.8s}.vroute.go .r-goal{transition-delay:1.6s}
+.vr-draw:hover .r-dot{fill:var(--btn)}.vr-draw:hover .r-ring{stroke:var(--btn)}
+@media (prefers-reduced-motion:reduce){.js .vroute .r-line{stroke-dasharray:none!important;stroke-dashoffset:0!important}.js .vroute .r-goal,.js .vroute .r-pill{opacity:1!important;transform:none!important}}
+@media (max-width:760px){.vroute{min-height:0;gap:10px}.vr-draw{max-width:300px;margin-top:0}.vroute .vbtn{margin-top:0;padding-top:13px;padding-bottom:13px}.vsw-w{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -839,7 +837,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 </section>
 
 <section class="visit" id="visit" data-v="0">
-  <div class="wrap vsw-w"><div class="vsw" role="group" aria-label="Variante"><button type="button" data-v="0" aria-pressed="true">Сейчас</button><button type="button" data-v="2" aria-pressed="false">B</button></div></div>
+  <div class="wrap vsw-w"><div class="vsw" role="group" aria-label="Variante"><button type="button" data-v="0" aria-pressed="true">Сейчас</button><button type="button" data-v="2" aria-pressed="false">B</button><button type="button" data-v="3" aria-pressed="false">C</button></div></div>
   <div class="wrap vis">
     <div class="vleft">
       <h2><span lang="en">See you in my studio</span><span lang="de">Bis bald in meinem Studio</span></h2>
@@ -863,21 +861,24 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 <svg class="mpin" viewBox="-24 -64 290 84" aria-hidden="true"><circle r="22" class="m-halo"/><path d="M0 0C-3.9 -13.1 -21 -26.2 -21 -44.6A21 21 0 1 1 21 -44.6C21 -26.2 3.9 -13.1 0 0Z" class="m-drop"/><circle cy="-44.6" r="7.9" class="m-dot"/><rect x="34" y="-62" width="226" height="80" rx="16" class="m-card"/><text x="56" y="-26" class="m-name">Elena Beautyy</text><text x="56" y="2" class="m-addr">Mühlegasse 19</text></svg>
       <span class="osm">© OpenStreetMap</span>
     </a>
-    <a class="vroute vopt vopt2" id="vroute" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Route: Tram Rudolf-Brun-Brücke → Mühlegasse 19, 8001 Zürich, Google Maps">
-      <svg viewBox="0 0 540 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <g class="r-river"><path d="M44 -400C30 -200 50 -60 38 0C26 60 52 120 40 180S30 270 44 330S56 560 40 760"/><path d="M76 -400C62 -200 82 -60 70 0C58 60 84 120 72 180S62 270 76 330S88 560 72 760"/><path class="r-wave" d="M50 70q5-4 10 0t10 0M46 132q5-4 10 0t10 0M48 300q5-4 10 0t10 0"/></g>
-        <text class="r-rl" x="56" y="40" text-anchor="middle">Limmat</text>
-        <g class="r-bridge"><path d="M18 248H100M18 276H100"/><path class="r-arch" d="M30 276q10-12 20 0M58 276q10-12 20 0"/></g>
-        <path class="r-base" d="M96 262 C97.3 255.7 101.3 236.7 104 224 C106.7 211.3 109.0 195.0 112 186 C115.0 177.0 117.7 173.3 122 170 C126.3 166.7 128.3 165.3 138 166 C147.7 166.7 166.0 171.7 180 174 C194.0 176.3 212.0 179.8 222 180 C232.0 180.2 236.0 179.0 240 175 C244.0 171.0 243.3 159.7 246 156 C248.7 152.3 244.3 151.0 256 153 C267.7 155.0 297.3 163.5 316 168 C334.7 172.5 353.7 181.0 368 180 C382.3 179.0 385.0 170.7 402 162 C419.0 153.3 458.7 133.7 470 128"/><path class="r-line" id="rLine" d="M96 262 C97.3 255.7 101.3 236.7 104 224 C106.7 211.3 109.0 195.0 112 186 C115.0 177.0 117.7 173.3 122 170 C126.3 166.7 128.3 165.3 138 166 C147.7 166.7 166.0 171.7 180 174 C194.0 176.3 212.0 179.8 222 180 C232.0 180.2 236.0 179.0 240 175 C244.0 171.0 243.3 159.7 246 156 C248.7 152.3 244.3 151.0 256 153 C267.7 155.0 297.3 163.5 316 168 C334.7 172.5 353.7 181.0 368 180 C382.3 179.0 385.0 170.7 402 162 C419.0 153.3 458.7 133.7 470 128"/>
-        <g class="r-tram" transform="translate(96 262)"><rect x="-17" y="-20" width="34" height="38" rx="9"/><rect class="r-win" x="-11" y="-13" width="22" height="12" rx="3"/><path d="M-6 -24h12M0 -24v4M-9 22l-4 6M9 22l4 6"/><circle cx="-8" cy="8" r="2.2"/><circle cx="8" cy="8" r="2.2"/></g>
-        <text class="r-l" x="122" y="294"><tspan class="r-ls">Tram</tspan> Rudolf-Brun-Brücke</text>
-        <circle class="r-walker" r="6.5"><animateMotion id="rWalk" dur="2.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1" path="M96 262 C97.3 255.7 101.3 236.7 104 224 C106.7 211.3 109.0 195.0 112 186 C115.0 177.0 117.7 173.3 122 170 C126.3 166.7 128.3 165.3 138 166 C147.7 166.7 166.0 171.7 180 174 C194.0 176.3 212.0 179.8 222 180 C232.0 180.2 236.0 179.0 240 175 C244.0 171.0 243.3 159.7 246 156 C248.7 152.3 244.3 151.0 256 153 C267.7 155.0 297.3 163.5 316 168 C334.7 172.5 353.7 181.0 368 180 C382.3 179.0 385.0 170.7 402 162 C419.0 153.3 458.7 133.7 470 128"/></circle>
-        <g class="r-pill"><rect x="214" y="204" width="152" height="38" rx="19"/><g class="r-man" transform="translate(236 223)"><circle cy="-8" r="2.6"/><path d="M0 -4l-1.5 7 4 4M-1.5 3l-3.5 6M0 -3l4.5 3M-.5 -3l-4 3"/></g><text x="300" y="229" text-anchor="middle" lang="en">3 min walk</text><text x="302" y="229" text-anchor="middle" lang="de">3 Min. zu Fuss</text></g>
-        <g transform="translate(470 128)"><g class="r-goal"><circle r="26" class="r-ring"/><path class="r-drop" d="M0 0C-3.4 -11.3 -18 -22.5 -18 -38.3A18 18 0 1 1 18 -38.3C18 -22.5 3.4 -11.3 0 0Z"/><circle cy="-38.3" r="6.8" class="r-dot"/></g></g>
-        <g class="r-tag"><rect x="268" y="38" width="178" height="62" rx="14"/><text class="r-name" x="286" y="66">Elena Beautyy</text><text class="r-l" x="286" y="88">Mühlegasse 19</text></g>
-      </svg>
-      <span class="btn btn-main vbtn">Route</span>
+    <a class="vcard vopt vopt3" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Route: Mühlegasse 19, 8001 Zürich, Google Maps">
+      <img src="img/visit_ai.webp" alt="" width="1600" height="1030" loading="lazy">
+      <div class="over"><div><b>Elena Beautyy</b><small>Mühlegasse 19, 8001 Zürich</small></div><span class="btn btn-main vbtn">Route</span></div>
     </a>
+    <div class="vroute vopt vopt2" id="vroute">
+      <a class="vr-draw" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Route: Tram Rudolf-Brun-Brücke → Mühlegasse 19, 8001 Zürich, Google Maps">
+      <svg viewBox="62 46 440 266" aria-hidden="true">
+        <path class="r-base" d="M96 262 C97.3 255.7 101.3 236.7 104 224 C106.7 211.3 109.0 195.0 112 186 C115.0 177.0 117.7 173.3 122 170 C126.3 166.7 128.3 165.3 138 166 C147.7 166.7 166.0 171.7 180 174 C194.0 176.3 212.0 179.8 222 180 C232.0 180.2 236.0 179.0 240 175 C244.0 171.0 243.3 159.7 246 156 C248.7 152.3 244.3 151.0 256 153 C267.7 155.0 297.3 163.5 316 168 C334.7 172.5 353.7 181.0 368 180 C382.3 179.0 385.0 170.7 402 162 C419.0 153.3 458.7 133.7 470 128"/><path class="r-line" id="rLine" d="M96 262 C97.3 255.7 101.3 236.7 104 224 C106.7 211.3 109.0 195.0 112 186 C115.0 177.0 117.7 173.3 122 170 C126.3 166.7 128.3 165.3 138 166 C147.7 166.7 166.0 171.7 180 174 C194.0 176.3 212.0 179.8 222 180 C232.0 180.2 236.0 179.0 240 175 C244.0 171.0 243.3 159.7 246 156 C248.7 152.3 244.3 151.0 256 153 C267.7 155.0 297.3 163.5 316 168 C334.7 172.5 353.7 181.0 368 180 C382.3 179.0 385.0 170.7 402 162 C419.0 153.3 458.7 133.7 470 128"/>
+        <g class="r-tram" transform="translate(96 262)"><rect x="-14" y="-16" width="28" height="30" rx="8"/><rect class="r-win" x="-9" y="-10" width="18" height="9" rx="2.5"/><circle cx="-6" cy="6" r="1.8"/><circle cx="6" cy="6" r="1.8"/><path d="M-7 18l-3 5M7 18l3 5"/></g>
+        <text class="r-l" x="96" y="304" text-anchor="middle">Tram Rudolf-Brun-Brücke</text>
+        <g class="r-pill"><rect x="226" y="208" width="132" height="32" rx="16"/><text x="292" y="229" text-anchor="middle" lang="en">3 min walk</text><text x="292" y="229" text-anchor="middle" lang="de">3 Min. zu Fuss</text></g>
+        <g transform="translate(470 128)"><g class="r-goal"><circle r="15" class="r-ring"/><circle r="5.5" class="r-dot"/></g></g>
+        <text class="r-name" x="470" y="72" text-anchor="middle">Elena Beautyy</text>
+        <text class="r-l r-addr" x="470" y="96" text-anchor="middle">Mühlegasse 19</text>
+      </svg>
+      </a>
+      <a class="btn btn-line vbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%BChlegasse%2019%2C%208001%20Z%C3%BCrich" target="_blank" rel="noopener"><span lang="en">Plan your route</span><span lang="de">Route planen</span></a>
+    </div>
   </div>
 </section>
 </main>
@@ -1011,7 +1012,7 @@ main > section::after{content:"";position:absolute;inset:0;z-index:-1;pointer-ev
 })();
 </script>
 <script>(function(){var t=new URLSearchParams(location.search).get('tex');if(t==='3')document.documentElement.setAttribute('data-tex',t)})();  (function(){var s=document.getElementById('visit'),bs=document.querySelectorAll('.vsw button');bs.forEach(function(b){b.addEventListener('click',function(){s.setAttribute('data-v',b.dataset.v);bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(window.texAlignAll)texAlignAll()})})})();
-  (function(){var r=document.getElementById('vroute');if(!r)return;var l=document.getElementById('rLine'),w=document.getElementById('rWalk');r.style.setProperty('--len',Math.ceil(l.getTotalLength())+2);var done=false;function go(){if(done||!r.offsetParent)return;var b=r.getBoundingClientRect();if(b.top<innerHeight*.85&&b.bottom>0){done=true;r.classList.add('go');if(w&&w.beginElement&&!matchMedia('(prefers-reduced-motion: reduce)').matches)w.beginElement()}}addEventListener('scroll',go,{passive:true});document.querySelectorAll('.vsw button').forEach(function(b){b.addEventListener('click',function(){setTimeout(go,30)})});go()})();
+  (function(){var r=document.getElementById('vroute');if(!r)return;var l=document.getElementById('rLine'),w=null;r.style.setProperty('--len',Math.ceil(l.getTotalLength())+2);var done=false;function go(){if(done||!r.offsetParent)return;var b=r.getBoundingClientRect();if(b.top<innerHeight*.85&&b.bottom>0){done=true;r.classList.add('go');if(w&&w.beginElement&&!matchMedia('(prefers-reduced-motion: reduce)').matches)w.beginElement()}}addEventListener('scroll',go,{passive:true});document.querySelectorAll('.vsw button').forEach(function(b){b.addEventListener('click',function(){setTimeout(go,30)})});go()})();
 </script>
 
 </body>
